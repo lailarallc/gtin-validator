@@ -3,8 +3,8 @@
 # falls: give a figure a key (or stop printing it) and delete its row. listed=yes: the read map names it, and
 # U19 owes its key; listed=no: U22 works it down. Generated from the 2026-11-15 manifest pass.
 file_line	printed	exact_value	meaning	source	kind	listed
-sample_data.py:3	~$25M		company size, annual revenue (docstring)	prose only	prose-only	yes
-sample_data.py:58	~$25M		company size, annual revenue (sample description rendered in UI)	prose only	prose-only	yes
+sample_data.py:3	~$25M		company size, annual revenue (docstring) [not a keyable figure: "approximate company-size descriptor (""~$25M"") in a docstring"]	prose only	prose-only	no
+sample_data.py:58	~$25M		company size, annual revenue (sample description rendered in UI) [not a keyable figure: "approximate company-size descriptor (""~$25M"") in sample description"]	prose only	prose-only	no
 test_golden.py:29	total_gtins: 46	46	demo sample GTIN rows	sample_data.py SAMPLE_DATA (inline), validated by gtin_core.validate_batch	fixed-input	no
 test_golden.py:31	critical_issues: 6	6	demo sample GTINs with critical issues	sample_data.py SAMPLE_DATA, gtin_core.validate_batch	fixed-input	no
 test_golden.py:40	== 82	82	demo sample data-quality score (grade B)	sample_data.py SAMPLE_DATA, gtin_core.validate_batch score	fixed-input	no
