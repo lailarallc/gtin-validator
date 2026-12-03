@@ -15,7 +15,7 @@ export default function HeroSection() {
           <p>
             A bad GTIN doesn&apos;t fail loudly — it becomes a rejected item form,
             a delayed launch, or a chargeback weeks later. Checks run against GS1
-            format standards, retailer submission rules (Walmart, Costco, UNFI),
+            format standards, submission rules (national retailer, club retailer, distributor),
             packaging hierarchy, and duplicates — before a retailer finds them.
           </p>
         </div>
