@@ -20,7 +20,6 @@ import ResultsCTA, { SampleCTA } from './components/ResultsCTA'
 import ScoreCard from './components/ScoreCard'
 import SummaryStats from './components/SummaryStats'
 import { appReducer, initialState } from './reducer'
-import { isFullReport } from './types'
 
 export default function App() {
   const [state, dispatch] = useReducer(appReducer, initialState)
@@ -74,7 +73,9 @@ export default function App() {
           <ScoreCard score={data.score} />
           <SummaryStats summary={data.summary} />
 
-          {!isFullReport(data) && (
+          {state.inputMethod === 'sample' ? (
+            <SampleCTA />
+          ) : (
             <ResultsCTA
               score={data.score.score}
               grade={data.score.grade}
@@ -83,12 +84,6 @@ export default function App() {
               warningCount={data.summary.warnings}
             />
           )}
-        </>
-      )}
-
-      {state.phase === 'results' && data && isFullReport(data) && (
-        <>
-          <SampleCTA />
 
           <hr className="divider" />
 

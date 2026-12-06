@@ -1,7 +1,6 @@
 import styles from './ResultsCTA.module.css'
 
-const KIT_URL = 'https://lailarallc.com/kits/gtin-validator'
-const SNAPSHOT_URL = 'https://lailarallc.com/snapshot'
+const CONTACT_URL = 'https://lailarallc.com/contact'
 
 interface Props {
   score: number
@@ -11,7 +10,21 @@ interface Props {
   warningCount: number
 }
 
-// Own-data results: the free check shows counts only, and points to the kit.
+function ContactLine() {
+  return (
+    <a
+      className={styles.secondary}
+      href={CONTACT_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Send me your product file and the retailer you are setting up with, and
+      I will write back with the first error I find. No call.
+    </a>
+  )
+}
+
+// Own-data results: the full report follows below this card.
 export default function ResultsCTA({
   score,
   grade,
@@ -50,27 +63,10 @@ export default function ResultsCTA({
             : `${warningCount} of your GTINs need a fix before you submit.`}
         </h2>
         <p>
-          This free check counts the problems. The GTIN Validator Kit shows
-          every one, row by row, with the corrected GTINs, retailer checklists,
-          and a PDF report for your team. It runs on your own computer, so your
-          file never leaves it.
+          Every issue is listed below, row by row, with the corrected GTINs,
+          retailer checklists, and a PDF report to download.
         </p>
-        <a
-          className="btn btn-primary"
-          href={`${KIT_URL}?source=gtin-free`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          See every issue: GTIN Validator Kit, $149
-        </a>
-        <a
-          className={styles.secondary}
-          href={`${SNAPSHOT_URL}?source=gtin-free`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Or have Shawn fix it for you: Data Health Snapshot, $950
-        </a>
+        <ContactLine />
         {questions}
       </section>
     )
@@ -81,49 +77,24 @@ export default function ResultsCTA({
       <h2>Your GTINs are clean.</h2>
       <p>
         GTINs are one field. The expensive misses hide in the rest of your
-        product master: dimensions, case packs, GDSN records. A Data Health
-        Snapshot checks the whole file.
+        product master: dimensions, case packs, GDSN records.
       </p>
-      <a
-        className="btn btn-primary"
-        href={`${SNAPSHOT_URL}?source=gtin-free`}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Have Shawn check your full product master: $950
-      </a>
+      <ContactLine />
       {questions}
     </section>
   )
 }
 
-// Sample results: the full report, with the kit as the way to get it for your
-// own file.
+// Sample results: the same full report an uploaded file gets.
 export function SampleCTA() {
   return (
     <section className={styles.cta}>
       <h2>This is the full report, on sample data.</h2>
       <p>
-        The GTIN Validator Kit gives you this report for your own file: every
+        Start over and upload your own file to get the same report: every
         issue row by row, the corrected GTINs, retailer checklists, and the PDF.
-        It runs on your own computer, so your file never leaves it.
       </p>
-      <a
-        className="btn btn-primary"
-        href={`${KIT_URL}?source=gtin-free-sample`}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Get the GTIN Validator Kit: $149
-      </a>
-      <a
-        className={styles.secondary}
-        href={`${SNAPSHOT_URL}?source=gtin-free-sample`}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Or have Shawn do it: Data Health Snapshot, $950
-      </a>
+      <ContactLine />
     </section>
   )
 }

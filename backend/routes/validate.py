@@ -10,12 +10,9 @@ from backend.cache import get_result, store_result
 from backend.limiter import limiter
 from backend.schemas.requests import ValidateTextRequest
 from backend.schemas.responses import (
-    BatchSummaryOut,
     DataCompletenessOut,
     FieldAnalysisOut,
     RetailerDataGapOut,
-    ScoreResultOut,
-    SummaryResponse,
     ValidationResponse,
 )
 from backend.serializers import serialize_batch_result
@@ -74,15 +71,6 @@ def _run_validation(gtins: list[str], df: pd.DataFrame | None = None) -> tuple[d
     return response_data, token
 
 
-def _run_summary(gtins: list[str]) -> SummaryResponse:
-    """Own-data path: score and counts only. Nothing is cached, no token issued."""
-    validation_data = validate_batch(gtins[:MAX_GTINS])
-    return SummaryResponse(
-        summary=BatchSummaryOut(**validation_data["summary"]),
-        score=ScoreResultOut(**validation_data["score"]),
-    )
-
-
 def _sample_gtins() -> list[str]:
     """Take the GTIN column from SAMPLE_DATA the way the frontend parsed it."""
     lines = SAMPLE_DATA.strip().split("\n")
@@ -108,18 +96,19 @@ def validate_sample(request: Request) -> dict:
     return response_data
 
 
-@router.post("/validate", response_model=SummaryResponse, responses={429: {"description": "Rate limit exceeded"}})
+@router.post("/validate", response_model=ValidationResponse, responses={429: {"description": "Rate limit exceeded"}})
 @limiter.limit("10/minute")
-def validate_text(request: Request, body: ValidateTextRequest) -> SummaryResponse:
+def validate_text(request: Request, body: ValidateTextRequest) -> dict:
     gtins = split_gtin_entries(body.gtins)
     if not gtins:
         raise HTTPException(400, "No GTINs provided.")
-    return _run_summary(gtins)
+    response_data, _ = _run_validation(gtins)
+    return response_data
 
 
 @router.post(
     "/validate/upload",
-    response_model=SummaryResponse,
+    response_model=ValidationResponse,
     responses={429: {"description": "Rate limit exceeded"}},
 )
 @limiter.limit("10/minute")
@@ -127,7 +116,7 @@ def validate_upload(
     request: Request,
     file: UploadFile,
     gtin_column: str | None = None,
-) -> SummaryResponse:
+) -> dict:
     if not file.filename:
         raise HTTPException(400, "No file provided.")
 
@@ -156,7 +145,8 @@ def validate_upload(
     if not gtins:
         raise HTTPException(400, f"No GTINs found in column '{col}'.")
 
-    return _run_summary(gtins)
+    response_data, _ = _run_validation(gtins, df)
+    return response_data
 
 
 @router.get("/completeness/{token}")
