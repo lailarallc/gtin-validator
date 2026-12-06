@@ -1,6 +1,16 @@
 # Decisions Log
 
-## 2026-10-07: Own-data results are summary-only; the server enforces it
+## 2026-12-06: Own data gets the full report again; the kit is gone
+
+**Decision (owner):** The GTIN Validator Kit is not for sale. Every mention of it is removed from the app, page copy and PDF. Own data (paste or upload) gets the same full report as the sample: rows, analysis sections, token, and CSV/PDF downloads behind the same email form. This reverses the 2026-10-07 entry below (PR #16, `5e11aec`). Each $950 Snapshot offer is replaced by one line linked to https://lailarallc.com/contact: "Send me your product file and the retailer you are setting up with, and I will write back with the first error I find. No call."
+
+**Kept from PR #16:** the 10/min rate limit on all three validate endpoints, and `POST /api/sample/validate`.
+
+**Consequence:** own-data results and file contents are cached in memory for up to 30 minutes (TTL 1800 s, max 100 entries), as before PR #16. The hero copy says so.
+
+**Do not:** reintroduce a paid-product link or a summary-only path without the owner's word.
+
+## 2026-10-07 (superseded 2026-12-06): Own-data results are summary-only; the server enforces it
 
 **Decision:** The free app returns only `{ summary, score }` for the user's own data (paste or upload). Row-level detail, the analysis sections, and the CSV/PDF downloads exist only for the sample, via `POST /api/sample/validate`. The full report for your own file is the GTIN Validator Kit.
 

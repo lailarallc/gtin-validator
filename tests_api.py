@@ -63,11 +63,14 @@ class TestSampleAndRetailers:
 
 class TestValidateText:
     @pytest.mark.anyio
-    async def test_own_data_is_summary_only(self, client):
+    async def test_own_data_gets_the_same_full_report_as_the_sample(self, client):
         resp = await client.post("/api/validate", json={"gtins": VALID_GTINS})
         assert resp.status_code == 200
         data = resp.json()
-        assert set(data.keys()) == {"summary", "score"}
+        sample = (await client.post("/api/sample/validate")).json()
+        assert set(data.keys()) == set(sample.keys())
+        assert data["token"]
+        assert len(data["results"]) == 3
         assert data["summary"]["total_gtins"] == 3
         assert data["score"]["grade"] in ("A", "B", "C", "D", "F", "N/A")
 
@@ -145,8 +148,18 @@ class TestValidateUpload:
         resp = await client.post("/api/validate/upload", files=files)
         assert resp.status_code == 200
         data = resp.json()
-        assert set(data.keys()) == {"summary", "score"}
+        assert data["token"]
+        assert len(data["results"]) == 2
         assert data["summary"]["total_gtins"] == 2
+
+    @pytest.mark.anyio
+    async def test_uploaded_file_report_downloads(self, client):
+        csv_content = "GTIN,Product\n614141000012,Test Product\n614141000029,Another Product\n"
+        files = {"file": ("test.csv", csv_content.encode(), "text/csv")}
+        token = (await client.post("/api/validate/upload", files=files)).json()["token"]
+        for path in ("csv", "corrected", "pdf"):
+            resp = await client.get(f"/api/reports/{path}/{token}")
+            assert resp.status_code == 200
 
     @pytest.mark.anyio
     async def test_csv_upload_auto_detect_column(self, client):
@@ -233,10 +246,9 @@ class TestReports:
             "/api/completeness/{t}",
         ],
     )
-    async def test_non_sample_token_404(self, client, path):
-        # Own-data calls issue no token, so any token not from the sample
-        # endpoint (well-formed or not) must 404 on every report endpoint.
-        await client.post("/api/validate", json={"gtins": VALID_GTINS})
+    async def test_unknown_token_404(self, client, path):
+        # A token that was never issued (well-formed or not) must 404 on
+        # every report endpoint.
         for t in ("not-a-token", uuid.uuid4().hex):
             resp = await client.get(path.format(t=t))
             assert resp.status_code == 404
