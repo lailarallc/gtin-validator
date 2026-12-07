@@ -1,10 +1,20 @@
 # Handoff
 
 ## Current State
-**Phase:** Free app limit (PR #16) and paste fix (PR #17) live since 2026-10-09
+**Phase:** Kit removed; full report for uploaded files restored (PR #18, merged 2026-12-06)
 **Branch:** main (main auto-deploys to Fly.io)
-**CI:** 11 checks green on PR #17. Local: 99 tests (tests.py, test_golden.py, tests_api.py), ruff, mypy
+**CI:** 11 checks green on PR #18. Local: 100 tests (tests.py, test_golden.py, tests_api.py), ruff, mypy
 **Live URL:** https://gtin.lailarallc.com
+
+## 2026-12-06 21:30 — /wrap: unsourced claims, retailer names, kit removal (batch rulings)
+
+**Started from:** Job 5: remove the kit and the $950 Snapshot offers; restore the full report for uploaded files.
+
+**Did:** PR 18 (merged and deployed tonight by Shawn) undid PR 16 "Free app limit" (5e11aec): pasted and uploaded files get the same full report, token and downloads as the sample (`_run_summary` and SummaryResponse removed; 10/min limiter kept). Every kit mention removed (results cards, hero, meta/og, PDF footer). Each Snapshot offer replaced with "Send me your product file and the retailer you are setting up with, and I will write back with the first error I find. No call." linked to lailarallc.com/contact. Hero now says results are held in memory for up to 30 minutes. DECISIONS 2026-12-06 supersedes 2026-10-07. 100 tests pass.
+
+**State:** main has PR 18. Local branch `fix/remove-kit-snapshot` deleted, worktree removed. The kit page on lailarallc.com and its Payhip listing are Shawn's to handle (other repos).
+
+**Next:** Two eslint errors (preserve-caught-error, api.ts lines 25 and 79) on unchanged lines; CI does not run eslint. Next /improve due 2026-12-22.
 
 ## 2026-11-06 — Wrap of the free-app-limit build session
 

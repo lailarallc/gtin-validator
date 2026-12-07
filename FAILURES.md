@@ -25,3 +25,13 @@ Record what didn't work and why, so we don't repeat mistakes.
 **Lesson:** When adding security controls that fail silently, always write a negative test that proves the control is active (e.g., send 11 requests and assert 429). Code review is the last line of defense for silent failures.
 
 **Tags:** slowapi, rate-limiting, silent-failure, middleware, integration
+
+### 2026-12-06 — A shell heredoc turned `\\n` into real newlines inside a Python test string
+- **What happened:** Editing tests_api.py through a bash heredoc broke a string literal: the escaped newline became a line break.
+- **Fix:** Use the Edit tool for exact edits to source containing escape sequences.
+- **Tags:** heredoc, escaping, tests
+
+### 2026-12-06 — Commit message described a change that was not made
+- **What happened:** The PR 18 commit message says the PDF footer "drops the 'contact the author' audit line". That line existed only before PR 16; the revert simply did not bring it back. Not amended (would need a force push).
+- **Lesson:** Read the diff, not the plan, before writing the commit message.
+- **Tags:** commit-message, accuracy
