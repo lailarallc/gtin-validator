@@ -146,7 +146,7 @@ MIT — see [LICENSE](LICENSE).
 
 ---
 
-*Built as a portfolio piece demonstrating product data consulting for specialty food brands. For a comprehensive Product Data Health Audit for your brand, [get in touch](mailto:shawn@lailarallc.com).*
+*Built as a portfolio piece on product data validation.*
 
 ---
 Built by [Lailara LLC](https://lailarallc.com): data hygiene and process hygiene.
