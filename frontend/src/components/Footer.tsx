@@ -8,9 +8,8 @@ export default function Footer() {
         any retailer. Built by{' '}
         <a href="https://lailarallc.com" target="_blank" rel="noopener noreferrer">
           Lailara LLC
-        </a>{' '}
-        &mdash; data hygiene and analytics for specialty food brands scaling
-        into national retail.
+        </a>
+        : data hygiene and process hygiene.
       </p>
     </footer>
   )
