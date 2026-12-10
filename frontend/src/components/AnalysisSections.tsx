@@ -41,7 +41,7 @@ export function IssuesBySeverity({ results }: { results: GTINResult[] }) {
     return (
       <>
         <p>
-          <span className={`badge ${badgeClass}`}>{label}</span> &mdash; {desc}
+          <span className={`badge ${badgeClass}`}>{label}</span>: {desc}
         </p>
         {items.map((r) => (
           <details key={r.row_number} className={styles.expandable}>
@@ -372,7 +372,7 @@ export function RetailerReadiness({
             key={name}
             className={`${styles.retailerCard} ${checklist.ready ? styles.retailerReady : styles.retailerNotReady}`}
           >
-            <strong>{name}</strong> &mdash;{' '}
+            <strong>{name}</strong>:{' '}
             {checklist.ready ? '✓ ' : '✗ '}
             {statusText}
             <br />

@@ -23,7 +23,7 @@ export default function HeroSection() {
           <strong>What this does NOT do</strong>
           <p>
             This does not look up GTINs in retailer databases or verify product
-            assignments. It validates your data format and structure &mdash; a
+            assignments. It validates your data format and structure: a
             pre-flight check before you submit.
           </p>
         </div>
