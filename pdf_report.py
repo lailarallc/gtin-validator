@@ -218,8 +218,8 @@ def generate_pdf_report(validation_data: BatchResult, company_name: str = "") ->
         elements.append(Paragraph("Estimated Cost of Inaction", heading_style))
         elements.append(Paragraph(
             "These are planning assumptions applied to your data, not sourced facts. "
-            "The per-unit figures behind each total are listed below the table — "
-            "adjust them to your own retailer terms and volume.",
+            "The per-unit figures behind each total are listed below the table. "
+            "Adjust them to your own retailer terms and volume.",
             small_style,
         ))
 
@@ -227,11 +227,11 @@ def generate_pdf_report(validation_data: BatchResult, company_name: str = "") ->
             ["Cost Category", "Estimated Annual Range"],
             [
                 "Chargebacks from invalid GTINs",
-                f"${cost['chargeback_range'][0]:,} – ${cost['chargeback_range'][1]:,}",
+                f"${cost['chargeback_range'][0]:,} - ${cost['chargeback_range'][1]:,}",
             ],
             [
                 f"Delayed retailer launches ({cost['delayed_skus']} SKUs)",
-                f"${cost['delayed_launch_range'][0]:,} – ${cost['delayed_launch_range'][1]:,}",
+                f"${cost['delayed_launch_range'][0]:,} - ${cost['delayed_launch_range'][1]:,}",
             ],
             [
                 f"Manual rework ({cost['rework_hours']} hours/year)",
@@ -239,7 +239,7 @@ def generate_pdf_report(validation_data: BatchResult, company_name: str = "") ->
             ],
             [
                 "Total Estimated Annual Cost",
-                f"${cost['annual_estimate_low']:,} – ${cost['annual_estimate_high']:,}",
+                f"${cost['annual_estimate_low']:,} - ${cost['annual_estimate_high']:,}",
             ],
         ]
         cost_table = Table(cost_data, colWidths=[3.5 * inch, 2.5 * inch])
@@ -270,13 +270,13 @@ def generate_pdf_report(validation_data: BatchResult, company_name: str = "") ->
             ))
             assumption_lines = [
                 f"Chargeback per invalid item: ${int(a['chargeback_per_item_low']):,}"
-                f"–${int(a['chargeback_per_item_high']):,}",
+                f"-${int(a['chargeback_per_item_high']):,}",
                 f"Delayed launch per SKU (per month): "
                 f"${int(a['delayed_launch_per_sku_low']):,}"
-                f"–${int(a['delayed_launch_per_sku_high']):,}",
+                f"-${int(a['delayed_launch_per_sku_high']):,}",
                 f"Manual rework: ${int(a['rework_rate_per_hour']):,}/hour",
                 f"Cost scaling at 2x SKUs: {a['growth_multiplier_low']:g}"
-                f"–{a['growth_multiplier_high']:g}x (assumed, not sourced)",
+                f"-{a['growth_multiplier_high']:g}x (assumed, not sourced)",
             ]
             for line in assumption_lines:
                 elements.append(Paragraph(
@@ -327,7 +327,7 @@ def generate_pdf_report(validation_data: BatchResult, company_name: str = "") ->
             icon_color = GREEN if check["passed"] else RED
             elements.append(Paragraph(
                 f'<font color="{icon_color.hexval()}">{icon}</font>  '
-                f'{check_name(check)} — <i>{check["detail"]}</i>',
+                f'{check_name(check)}: <i>{check["detail"]}</i>',
                 ParagraphStyle("CheckItem", parent=body_style, fontSize=9, leftIndent=20),
             ))
 
@@ -348,7 +348,7 @@ def generate_pdf_report(validation_data: BatchResult, company_name: str = "") ->
                 # Try to keep the whole group together
                 block = []
                 block.append(Paragraph(
-                    f'<font color="{RED.hexval()}">FAIL</font> <b>{check_name(check)}</b> — '
+                    f'<font color="{RED.hexval()}">FAIL</font> <b>{check_name(check)}</b>: '
                     f'{len(failing)} GTIN(s)',
                     ParagraphStyle("FailGroup", parent=body_style, fontSize=10,
                                    spaceBefore=10, leftIndent=20),
@@ -373,7 +373,7 @@ def generate_pdf_report(validation_data: BatchResult, company_name: str = "") ->
                             elements.append(PageBreak())
                             elements.append(Paragraph(
                                 f'<font color="{RED.hexval()}">FAIL</font> '
-                                f'<b>{check_name(check)} — continued</b>',
+                                f'<b>{check_name(check)}, continued</b>',
                                 ParagraphStyle("FailGroupCont", parent=body_style,
                                                fontSize=10, spaceBefore=10, leftIndent=20),
                             ))
@@ -442,10 +442,10 @@ def generate_pdf_report(validation_data: BatchResult, company_name: str = "") ->
         header_height = 40 if recommendation_text else 30
 
         def make_header(continued=False):
-            suffix = " — continued" if continued else ""
+            suffix = ", continued" if continued else ""
             after = 4 if recommendation_text else 8
             parts = [Paragraph(
-                f'<b>{group_label}{suffix}</b> — {len(items)} item(s)',
+                f'<b>{group_label}{suffix}</b>: {len(items)} item(s)',
                 ParagraphStyle("GroupHeader", parent=body_style, fontSize=11,
                                spaceBefore=16, spaceAfter=after, textColor=INK),
             )]
@@ -494,9 +494,9 @@ def generate_pdf_report(validation_data: BatchResult, company_name: str = "") ->
     }
 
     severity_sections = [
-        (critical_items, Severity.CRITICAL, RED, "Critical Issues — These GTINs will be rejected", False),
-        (warning_items, Severity.WARNING, YELLOW, "Warnings — These GTINs may cause problems", True),
-        (info_items, Severity.INFO, INFO, "Info — Best practice notes", True),
+        (critical_items, Severity.CRITICAL, RED, "Critical Issues: These GTINs will be rejected", False),
+        (warning_items, Severity.WARNING, YELLOW, "Warnings: These GTINs may cause problems", True),
+        (info_items, Severity.INFO, INFO, "Info: Best practice notes", True),
     ]
 
     for section_items, severity, label_color, title, page_break in severity_sections:

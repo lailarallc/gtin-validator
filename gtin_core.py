@@ -349,7 +349,7 @@ def validate_single_gtin(raw: str, row_number: int) -> GTINResult:
                 severity=Severity.INFO,
                 code="CASE_LEVEL",
                 message=(
-                    f"GTIN-14 with indicator digit {indicator} — this identifies "
+                    f"GTIN-14 with indicator digit {indicator}. This identifies "
                     f"a packaging level (case/inner pack/pallet)."
                 ),
                 recommendation="Verify this GTIN corresponds to the correct packaging level in your hierarchy.",
@@ -362,7 +362,7 @@ def validate_single_gtin(raw: str, row_number: int) -> GTINResult:
         result.issues.append(Issue(
             severity=Severity.CRITICAL,
             code="ALL_ZEROS",
-            message="GTIN is all zeros — this is a placeholder, not a real GTIN.",
+            message="GTIN is all zeros. This is a placeholder, not a real GTIN.",
             recommendation="Replace with a valid GTIN from your GS1 registration.",
             retailer_impact="No retailer will accept an all-zero GTIN.",
         ))
@@ -736,7 +736,7 @@ def generate_retailer_checklists(
                 "detail": (
                     "Case-level GTINs found"
                     if has_case
-                    else "No case-level GTIN-14s found — you may need these for shipping/receiving"
+                    else "No case-level GTIN-14s found. You may need these for shipping/receiving"
                 ),
                 "failing_gtins": [],
             })
@@ -750,7 +750,7 @@ def generate_retailer_checklists(
             "check": "Consistent GS1 company prefix",
             "passed": len(prefix_failing) == 0,
             "detail": (
-                "Multiple company prefixes detected — verify ownership"
+                "Multiple company prefixes detected. Verify ownership"
                 if prefix_failing
                 else "All GTINs share a consistent company prefix"
             ),
@@ -1017,7 +1017,7 @@ def generate_executive_summary(validation_data: BatchResult) -> str:
     if cost:
         lines.append(
             f"At your current SKU count, unresolved GTIN issues are estimated to cost "
-            f"${cost['annual_estimate_low']:,}–${cost['annual_estimate_high']:,} annually "
+            f"${cost['annual_estimate_low']:,}-${cost['annual_estimate_high']:,} annually "
             f"in chargebacks, delayed launches, and manual rework."
         )
 
@@ -1029,8 +1029,8 @@ def generate_executive_summary(validation_data: BatchResult) -> str:
         )
         if check_digit_errors > 0:
             lines.append(
-                f"Priority fix: correct the {check_digit_errors} check digit error(s) first — "
-                f"they're the fastest win with the highest impact on submission readiness."
+                f"Priority fix: correct the {check_digit_errors} check digit error(s) first. "
+                f"They're the fastest win with the highest impact on submission readiness."
             )
 
     return "\n\n".join(lines)
@@ -1044,7 +1044,7 @@ def generate_executive_summary(validation_data: BatchResult) -> str:
 _ISSUE_METADATA: dict[str, dict] = {
     "BAD_CHECK_DIGIT": {
         "effort": "Low",
-        "effort_detail": "Fix the last digit — corrected values are provided in this report",
+        "effort_detail": "Fix the last digit. Corrected values are provided in this report",
         "impact": "High",
         "impact_detail": "Blocks all retailer submissions",
         "time_estimate": "5 minutes per GTIN",
@@ -1060,7 +1060,7 @@ _ISSUE_METADATA: dict[str, dict] = {
     },
     "INVALID_LENGTH": {
         "effort": "Medium",
-        "effort_detail": "Investigate whether digits were truncated or added — may need original barcode",
+        "effort_detail": "Investigate whether digits were truncated or added. May need original barcode",
         "impact": "High",
         "impact_detail": "Blocks all retailer submissions",
         "time_estimate": "10 minutes per GTIN",
@@ -1070,7 +1070,7 @@ _ISSUE_METADATA: dict[str, dict] = {
         "effort": "Medium",
         "effort_detail": "Register a new GTIN with GS1 or retrieve the correct one",
         "impact": "High",
-        "impact_detail": "Placeholder — item cannot be set up anywhere",
+        "impact_detail": "Placeholder: item cannot be set up anywhere",
         "time_estimate": "15 min (if registered), days (if new registration needed)",
         "priority": 4,
     },
@@ -1108,7 +1108,7 @@ _ISSUE_METADATA: dict[str, dict] = {
     },
     "NO_CASE_GTIN": {
         "effort": "High",
-        "effort_detail": "Create GTIN-14s for each packaging level — requires GS1 allocation",
+        "effort_detail": "Create GTIN-14s for each packaging level. Requires GS1 allocation",
         "impact": "High",
         "impact_detail": "Required for Walmart, Costco, UNFI warehouse receiving",
         "time_estimate": "1-2 weeks (GS1 registration + internal setup)",

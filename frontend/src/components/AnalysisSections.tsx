@@ -183,7 +183,7 @@ export function CheckDigitCorrections({
         </table>
       ) : (
         <div className={styles.success}>
-          No check digit corrections needed — all check digits are valid.
+          No check digit corrections needed. All check digits are valid.
         </div>
       )}
     </section>
@@ -203,7 +203,7 @@ export function PackagingHierarchy({
     <section id="hierarchy" className={styles.section}>
       <h3>Packaging Hierarchy Analysis</h3>
       <p>
-        Retailers like Walmart require GTINs at every packaging level — each,
+        Retailers like Walmart require GTINs at every packaging level: each,
         inner pack, case, and pallet. This analysis checks whether your
         case-level GTIN-14s match up with unit-level GTINs.
       </p>
@@ -241,7 +241,7 @@ export function PackagingHierarchy({
           <h4>Case GTINs without matching unit GTINs</h4>
           {hierarchy.orphan_cases.map((r) => (
             <p key={r.row_number} className={styles.issueWarning}>
-              Row {r.row_number}: {r.cleaned} — no matching unit GTIN found
+              Row {r.row_number}: {r.cleaned}, no matching unit GTIN found
             </p>
           ))}
         </>
@@ -295,7 +295,7 @@ export function PrioritizedFixPlan({ items }: { items: FixRoadmapItem[] }) {
     <section id="roadmap" className={styles.section}>
       <h3>Prioritized Fix Plan</h3>
       <p>
-        Issues ranked by impact x effort. Start at the top — these are your
+        Issues ranked by impact x effort. Start at the top. These are your
         fastest wins with the biggest payoff.
       </p>
       {items.length ? (
@@ -336,7 +336,7 @@ export function PrioritizedFixPlan({ items }: { items: FixRoadmapItem[] }) {
           </details>
         ))
       ) : (
-        <div className={styles.success}>No issues to fix — your data is clean.</div>
+        <div className={styles.success}>No issues to fix. Your data is clean.</div>
       )}
     </section>
   )
@@ -380,7 +380,7 @@ export function RetailerReadiness({
             <div style={{ marginTop: '0.5rem' }}>
               {checklist.checks.map((c, i) => (
                 <div key={i} className={styles.checkItem}>
-                  {c.passed ? '✓' : '✗'} {c.check} — <em>{c.detail}</em>
+                  {c.passed ? '✓' : '✗'} {c.check}: <em>{c.detail}</em>
                 </div>
               ))}
             </div>
@@ -405,7 +405,7 @@ export function CostOfInaction({ cost }: { cost: CostEstimate | null }) {
     return (
       <section id="cost" className={styles.section}>
         <h3>Estimated Cost of Inaction</h3>
-        <div className={styles.success}>No cost estimates — no issues detected.</div>
+        <div className={styles.success}>No cost estimates: no issues detected.</div>
       </section>
     )
   }
@@ -438,13 +438,13 @@ function CostOfInactionBody({ cost }: { cost: CostEstimate }) {
   const usd = (n: number) => `$${n.toLocaleString()}`
 
   const fields: { key: keyof CostAssumptions; label: string }[] = [
-    { key: 'chargeback_per_item_low', label: 'Chargeback per invalid item — low ($)' },
-    { key: 'chargeback_per_item_high', label: 'Chargeback per invalid item — high ($)' },
-    { key: 'delayed_launch_per_sku_low', label: 'Delayed launch per SKU — low ($)' },
-    { key: 'delayed_launch_per_sku_high', label: 'Delayed launch per SKU — high ($)' },
+    { key: 'chargeback_per_item_low', label: 'Chargeback per invalid item, low ($)' },
+    { key: 'chargeback_per_item_high', label: 'Chargeback per invalid item, high ($)' },
+    { key: 'delayed_launch_per_sku_low', label: 'Delayed launch per SKU, low ($)' },
+    { key: 'delayed_launch_per_sku_high', label: 'Delayed launch per SKU, high ($)' },
     { key: 'rework_rate_per_hour', label: 'Manual rework ($/hour)' },
-    { key: 'growth_multiplier_low', label: 'Growth multiplier — low (×)' },
-    { key: 'growth_multiplier_high', label: 'Growth multiplier — high (×)' },
+    { key: 'growth_multiplier_low', label: 'Growth multiplier, low (×)' },
+    { key: 'growth_multiplier_high', label: 'Growth multiplier, high (×)' },
   ]
 
   return (
@@ -458,7 +458,7 @@ function CostOfInactionBody({ cost }: { cost: CostEstimate }) {
       <div className={styles.costGrid}>
         <div className={styles.costCard}>
           <div className={styles.costNumber}>
-            {usd(annualLow)} – {usd(annualHigh)}
+            {usd(annualLow)} - {usd(annualHigh)}
           </div>
           <div>Estimated annual cost of unresolved GTIN issues</div>
         </div>
@@ -470,7 +470,7 @@ function CostOfInactionBody({ cost }: { cost: CostEstimate }) {
 
       <details className={styles.expandable}>
         <summary>
-          Assumptions (editable) — {d.critical_count} critical and{' '}
+          Assumptions (editable): {d.critical_count} critical and{' '}
           {d.warning_count} warning item(s) drive these numbers
         </summary>
         <div className={styles.expandableContent}>
@@ -528,7 +528,7 @@ function CostOfInactionBody({ cost }: { cost: CostEstimate }) {
       <p style={{ marginTop: '0.75rem', color: 'var(--color-cost-text)', fontWeight: 500 }}>
         Assumption: at 2× your current SKU count ({d.total_gtins * 2} SKUs) with
         additional retailers, these costs are assumed to scale{' '}
-        {a.growth_multiplier_low}–{a.growth_multiplier_high}×. Adjust the
+        {a.growth_multiplier_low}-{a.growth_multiplier_high}×. Adjust the
         multiplier above to your own retailer mix.
       </p>
     </section>

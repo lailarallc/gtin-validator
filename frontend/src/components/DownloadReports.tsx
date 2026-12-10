@@ -166,7 +166,7 @@ export default function DownloadReports({
             </div>
 
             <div className={styles.card}>
-              <h4>CSV Report — Raw Data</h4>
+              <h4>CSV Report: Raw Data</h4>
               <p>
                 Row-by-row validation results with issue codes, recommendations,
                 and retailer impact. Best for Excel analysis.
@@ -178,7 +178,7 @@ export default function DownloadReports({
             </div>
 
             <div className={styles.card}>
-              <h4>PDF Report — Full Diagnostic</h4>
+              <h4>PDF Report: Full Diagnostic</h4>
               <p>
                 Branded report with readiness score, retailer checklists, and
                 cost-of-inaction estimates. Hand to your COO or broker.

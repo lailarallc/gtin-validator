@@ -22,7 +22,7 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
     return res.json()
   } catch (e) {
     if (e instanceof DOMException && e.name === 'AbortError') {
-      throw new Error('Request timed out — the server may be starting up. Try again in a moment.')
+      throw new Error('Request timed out. The server may be starting up. Try again in a moment.')
     }
     throw e
   } finally {
@@ -76,7 +76,7 @@ async function downloadBlob(url: string): Promise<Blob> {
     return res.blob()
   } catch (e) {
     if (e instanceof DOMException && e.name === 'AbortError') {
-      throw new Error('Request timed out — the server may be starting up. Try again in a moment.')
+      throw new Error('Request timed out. The server may be starting up. Try again in a moment.')
     }
     throw e
   } finally {
