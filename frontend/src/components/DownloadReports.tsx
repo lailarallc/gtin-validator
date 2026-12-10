@@ -113,7 +113,7 @@ export default function DownloadReports({
           <h4>Where should I send these?</h4>
           <p>
             Enter your email to unlock all three reports. Your email is all I
-            receive &mdash; it is never matched to your file or your results.
+            receive. It is never matched to your file or your results.
           </p>
           <div className={styles.gateRow}>
             <input

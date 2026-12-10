@@ -159,7 +159,7 @@ def get_completeness(token: str) -> DataCompletenessOut:
 
     if len(entry.dataframe.columns) <= 1:
         raise HTTPException(
-            400, "File has only one column — completeness analysis needs additional product data columns."
+            400, "File has only one column. Completeness analysis needs additional product data columns."
         )
 
     completeness = check_data_completeness(entry.dataframe)
