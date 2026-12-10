@@ -13,10 +13,10 @@ export default function HeroSection() {
         <div className={styles.card}>
           <strong>Why it pays</strong>
           <p>
-            A bad GTIN doesn&apos;t fail loudly — it becomes a rejected item form,
+            A bad GTIN doesn&apos;t fail loudly. It becomes a rejected item form,
             a delayed launch, or a chargeback weeks later. Checks run against GS1
             format standards, submission rules (national retailer, club retailer, distributor),
-            packaging hierarchy, and duplicates — before a retailer finds them.
+            packaging hierarchy, and duplicates, before a retailer finds them.
           </p>
         </div>
         <div className={styles.card}>

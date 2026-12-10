@@ -48,7 +48,7 @@ export default function InputSection({ state, dispatch }: Props) {
       .map((l) => l.trim())
       .filter(Boolean)
     if (!lines.length) {
-      setPasteError('Paste some GTINs first — one per line.')
+      setPasteError('Paste some GTINs first, one per line.')
       return
     }
     setPasteError('')
