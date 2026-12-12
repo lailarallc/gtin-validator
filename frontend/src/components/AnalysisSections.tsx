@@ -12,6 +12,14 @@ import type {
 } from '../types'
 import styles from './AnalysisSections.module.css'
 
+// Column headers. On phones each table stacks its rows, and every body cell
+// takes its label from the same list (data-label).
+const DETAIL_HEADERS = ['Row', 'GTIN', 'Type', 'Status', 'Issues', 'Corrected']
+const CORRECTION_HEADERS = ['Row', 'Current (Before)', 'Corrected (After)', 'Issue']
+const PAIR_HEADERS = ['Case GTIN', 'Case Row', 'Unit GTIN', 'Unit Row', 'Indicator']
+const COST_HEADERS = ['Category', 'Low Estimate', 'High Estimate']
+const GTIN14_HEADERS = ['Indicator', 'GTIN-14', 'Packaging Level']
+
 function effortColor(v: string) {
   return v === 'Low' ? '#158f75' : v === 'Medium' ? '#ee8a2a' : '#cc100a'
 }
@@ -105,25 +113,22 @@ export function FullItemDetail({ results }: { results: GTINResult[] }) {
   return (
     <section id="detail" className={styles.section}>
       <h3>Full Item Detail</h3>
-      <div style={{ overflowX: 'auto' }}>
-        <table>
-          <thead>
-            <tr>
-              <th>Row</th>
-              <th>GTIN</th>
-              <th>Type</th>
-              <th>Status</th>
-              <th>Issues</th>
-              <th>Corrected</th>
+      <div className={styles.tableScroll}>
+        <table role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              {DETAIL_HEADERS.map((h) => (
+                <th key={h} role="columnheader">{h}</th>
+              ))}
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {results.map((r) => (
-              <tr key={r.row_number}>
-                <td>{r.row_number}</td>
-                <td style={{ fontFamily: 'monospace' }}>{r.raw_input}</td>
-                <td>{r.gtin_type}</td>
-                <td>
+              <tr key={r.row_number} role="row">
+                <td role="cell" data-label={DETAIL_HEADERS[0]}>{r.row_number}</td>
+                <td role="cell" data-label={DETAIL_HEADERS[1]} style={{ fontFamily: 'monospace' }}>{r.raw_input}</td>
+                <td role="cell" data-label={DETAIL_HEADERS[2]}>{r.gtin_type}</td>
+                <td role="cell" data-label={DETAIL_HEADERS[3]}>
                   {!r.issues.length
                     ? 'Clean'
                     : r.has_critical
@@ -132,8 +137,8 @@ export function FullItemDetail({ results }: { results: GTINResult[] }) {
                         ? 'Warning'
                         : 'Info'}
                 </td>
-                <td>{r.issues.length}</td>
-                <td style={{ fontFamily: 'monospace' }}>{r.corrected_value || ''}</td>
+                <td role="cell" data-label={DETAIL_HEADERS[4]}>{r.issues.length}</td>
+                <td role="cell" data-label={DETAIL_HEADERS[5]} style={{ fontFamily: 'monospace' }}>{r.corrected_value || ''}</td>
               </tr>
             ))}
           </tbody>
@@ -161,22 +166,21 @@ export function CheckDigitCorrections({
         product master.
       </p>
       {items.length ? (
-        <table>
-          <thead>
-            <tr>
-              <th>Row</th>
-              <th>Current (Before)</th>
-              <th>Corrected (After)</th>
-              <th>Issue</th>
+        <table role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              {CORRECTION_HEADERS.map((h) => (
+                <th key={h} role="columnheader">{h}</th>
+              ))}
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {items.map((item) => (
-              <tr key={item.row}>
-                <td>{item.row}</td>
-                <td style={{ fontFamily: 'monospace' }}>{item.before}</td>
-                <td style={{ fontFamily: 'monospace', fontWeight: 600 }}>{item.after}</td>
-                <td>{item.issue}</td>
+              <tr key={item.row} role="row">
+                <td role="cell" data-label={CORRECTION_HEADERS[0]}>{item.row}</td>
+                <td role="cell" data-label={CORRECTION_HEADERS[1]} style={{ fontFamily: 'monospace' }}>{item.before}</td>
+                <td role="cell" data-label={CORRECTION_HEADERS[2]} style={{ fontFamily: 'monospace', fontWeight: 600 }}>{item.after}</td>
+                <td role="cell" data-label={CORRECTION_HEADERS[3]}>{item.issue}</td>
               </tr>
             ))}
           </tbody>
@@ -211,24 +215,22 @@ export function PackagingHierarchy({
       {hierarchy.matched_pairs.length > 0 && (
         <>
           <h4>Matched unit &rarr; case pairs</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Case GTIN</th>
-                <th>Case Row</th>
-                <th>Unit GTIN</th>
-                <th>Unit Row</th>
-                <th>Indicator</th>
+          <table role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                {PAIR_HEADERS.map((h) => (
+                  <th key={h} role="columnheader">{h}</th>
+                ))}
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {hierarchy.matched_pairs.map((p, i) => (
-                <tr key={i}>
-                  <td style={{ fontFamily: 'monospace' }}>{p.case_gtin}</td>
-                  <td>{p.case_row}</td>
-                  <td style={{ fontFamily: 'monospace' }}>{p.unit_gtin}</td>
-                  <td>{p.unit_row}</td>
-                  <td>{p.indicator}</td>
+                <tr key={i} role="row">
+                  <td role="cell" data-label={PAIR_HEADERS[0]} style={{ fontFamily: 'monospace' }}>{p.case_gtin}</td>
+                  <td role="cell" data-label={PAIR_HEADERS[1]}>{p.case_row}</td>
+                  <td role="cell" data-label={PAIR_HEADERS[2]} style={{ fontFamily: 'monospace' }}>{p.unit_gtin}</td>
+                  <td role="cell" data-label={PAIR_HEADERS[3]}>{p.unit_row}</td>
+                  <td role="cell" data-label={PAIR_HEADERS[4]}>{p.indicator}</td>
                 </tr>
               ))}
             </tbody>
@@ -499,29 +501,29 @@ function CostOfInactionBody({ cost }: { cost: CostEstimate }) {
       </details>
 
       <h4>Breakdown</h4>
-      <table>
-        <thead>
-          <tr>
-            <th>Category</th>
-            <th>Low Estimate</th>
-            <th>High Estimate</th>
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            {COST_HEADERS.map((h) => (
+              <th key={h} role="columnheader">{h}</th>
+            ))}
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td>Chargebacks from invalid GTINs ({d.critical_count} items)</td>
-            <td>{usd(chargebackLow)}</td>
-            <td>{usd(chargebackHigh)}</td>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell">Chargebacks from invalid GTINs ({d.critical_count} items)</td>
+            <td role="cell" data-label={COST_HEADERS[1]}>{usd(chargebackLow)}</td>
+            <td role="cell" data-label={COST_HEADERS[2]}>{usd(chargebackHigh)}</td>
           </tr>
-          <tr>
-            <td>Delayed launches ({delayedSkus} SKUs)</td>
-            <td>{usd(delayLow)}</td>
-            <td>{usd(delayHigh)}</td>
+          <tr role="row">
+            <td role="cell">Delayed launches ({delayedSkus} SKUs)</td>
+            <td role="cell" data-label={COST_HEADERS[1]}>{usd(delayLow)}</td>
+            <td role="cell" data-label={COST_HEADERS[2]}>{usd(delayHigh)}</td>
           </tr>
-          <tr>
-            <td>Manual rework ({reworkHours} hrs)</td>
-            <td>{usd(reworkCost)}</td>
-            <td>{usd(reworkCost)}</td>
+          <tr role="row">
+            <td role="cell">Manual rework ({reworkHours} hrs)</td>
+            <td role="cell" data-label={COST_HEADERS[1]}>{usd(reworkCost)}</td>
+            <td role="cell" data-label={COST_HEADERS[2]}>{usd(reworkCost)}</td>
           </tr>
         </tbody>
       </table>
@@ -563,20 +565,20 @@ export function CaseGTINGenerator({
                 Row {s.row}: {s.unit_gtin} ({s.unit_type})
               </summary>
               <div className={styles.expandableContent}>
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Indicator</th>
-                      <th>GTIN-14</th>
-                      <th>Packaging Level</th>
+                <table role="table">
+                  <thead role="rowgroup">
+                    <tr role="row">
+                      {GTIN14_HEADERS.map((h) => (
+                        <th key={h} role="columnheader">{h}</th>
+                      ))}
                     </tr>
                   </thead>
-                  <tbody>
+                  <tbody role="rowgroup">
                     {Object.entries(s.indicators).map(([ind, info]) => (
-                      <tr key={ind}>
-                        <td>{ind}</td>
-                        <td style={{ fontFamily: 'monospace' }}>{info.gtin14}</td>
-                        <td>{info.label}</td>
+                      <tr key={ind} role="row">
+                        <td role="cell" data-label={GTIN14_HEADERS[0]}>{ind}</td>
+                        <td role="cell" data-label={GTIN14_HEADERS[1]} style={{ fontFamily: 'monospace' }}>{info.gtin14}</td>
+                        <td role="cell" data-label={GTIN14_HEADERS[2]}>{info.label}</td>
                       </tr>
                     ))}
                   </tbody>

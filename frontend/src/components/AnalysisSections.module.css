@@ -193,3 +193,14 @@
   .roadmapMeta { grid-template-columns: 1fr; }
   .assumptionGrid { grid-template-columns: 1fr; }
 }
+
+.tableScroll {
+  overflow-x: auto;
+}
+
+/* Phones: tables stack (global.css), so nothing scrolls sideways. */
+@media (max-width: 640px) {
+  .tableScroll {
+    overflow-x: visible;
+  }
+}

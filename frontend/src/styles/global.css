@@ -192,6 +192,69 @@ td {
 }
 
 /* Print styles */
+/* Phones: every data table stacks each row as a block of labeled lines.
+   Nothing scrolls sideways, in a box or otherwise (owner rule, 2026-12-09).
+   Labels come from data-label, set from each table's header list. */
+@media (max-width: 640px) {
+  table,
+  tbody,
+  tfoot,
+  tr,
+  td {
+    display: block;
+    width: 100%;
+  }
+
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  td {
+    border: none;
+    padding: 4px 12px;
+  }
+
+  td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    font-family: var(--font-family);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    color: var(--color-text-muted);
+  }
+
+  /* A blank cell would leave a bare label with nothing beside it. */
+  td:empty,
+  td[data-label]:empty {
+    display: none;
+  }
+
+  tfoot tr {
+    background: var(--color-bg-secondary);
+    border-top: 2px solid var(--color-card-border);
+  }
+}
+
 @media print {
   body {
     background: white;
