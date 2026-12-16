@@ -1,5 +1,33 @@
 # Decisions Log
 
+## 2026-12-16: DUPLICATE messages name at most 10 other rows
+
+**Decision:** Each DUPLICATE issue lists up to 10 other row numbers, then "and N more". Row numbers are collected in one pass.
+
+**Why:** Listing every other row made validate_batch quadratic in time and message size: 10,000 identical GTINs took 42 s and built ~590 MB of text, enough to OOM the 512 MB Fly VM from one request. Now 0.22 s and 3.8 MB. The count ("appears N times") is unchanged; the CSV and PDF reports carry the same message.
+
+**Do not:** build a per-row message whose length grows with the batch size. Any message that lists other rows must cap the list (DUPLICATE_ROWS_SHOWN in gtin_core.py).
+
+## 2026-12-16: GTINs must be ASCII digits
+
+**Decision:** The numeric check is `isascii() and isdigit()`. Anything else is NON_NUMERIC (critical).
+
+**Why:** `isdigit()` alone accepted superscript digits (int() then raised, a 500) and other scripts' digits (Arabic-Indic and full-width digits passed as valid GTINs). GS1 GTINs are 0-9 only. `split_gtin_entries` still uses `isdigit()` for its split heuristic; that only affects tokenizing, and validation then rejects the entry.
+
+## 2026-12-16: ENVIRONMENT=production is set in fly.toml; openapi.json is also off
+
+**Decision:** fly.toml `[env]` sets ENVIRONMENT=production. backend/main.py turns off openapi_url in production too, not just docs and redoc.
+
+**Why:** The 2026-05-22 decision was inert: nothing set the variable, and on 2026-12-16 the live /api/docs and /openapi.json both returned 200. fly.toml over a Fly secret because it is not secret and lives with the deploy config. A test parses fly.toml so removing the block fails CI. Takes effect on the next deploy.
+
+## 2026-12-16: Safe defaults taken for the owner (batch /improve)
+
+- **Cost section warning count left as is.** estimate_cost_of_inaction counts warnings on rows that are also critical (7 on the sample) while the summary's Warnings excludes them (4). Changing either moves the dollar estimate or its label; logged under Needs you.
+- **LICENSE copyright holder (MsShawnP) left as is.** A name; owner's call.
+- **Not merged, pushed or deployed.** The fly.toml and fly-deploy.yml changes reach production on merge (main auto-deploys).
+- **client-mode.yml fixed in this copy only.** The source fix belongs in engagement-template. The install URL still points at MsShawnP/lailara-engagement (works via GitHub's redirect); left for the source fix.
+- **setup-flyctl pinned to the same SHA (1.6) as cost-of-saying-yes** (NEEDS-YOU #23, 2026-12-12). Reviewer confirmed the SHA matches tag 1.6.
+
 ## 2026-12-06: Own data gets the full report again; the kit is gone
 
 **Decision (owner):** The GTIN Validator Kit is not for sale. Every mention of it is removed from the app, page copy and PDF. Own data (paste or upload) gets the same full report as the sample: rows, analysis sections, token, and CSV/PDF downloads behind the same email form. This reverses the 2026-10-07 entry below (PR #16, `5e11aec`). Each $950 Snapshot offer is replaced by one line linked to https://lailarallc.com/contact: "Send me your product file and the retailer you are setting up with, and I will write back with the first error I find. No call."

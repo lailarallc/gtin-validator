@@ -1,10 +1,27 @@
 # Handoff
 
 ## Current State
-**Phase:** Kit removed; full report for uploaded files restored (PR #18, merged 2026-12-06)
-**Branch:** main (main auto-deploys to Fly.io)
-**CI:** 11 checks green on PR #18. Local: 100 tests (tests.py, test_golden.py, tests_api.py), ruff, mypy
+**Phase:** 2026-12-16 /improve pass on branch claude/improve-2026-12-16, waiting for "merge it" (see Needs you below)
+**Branch:** main (main auto-deploys to Fly.io); improve work on claude/improve-2026-12-16
+**CI:** main green at 9eaf009. Branch local: 107 tests (tests.py, test_golden.py, tests_api.py) + 4 client-mode, ruff, mypy, eslint, build
 **Live URL:** https://gtin.lailarallc.com
+
+## 2026-12-16 — Batch /improve pass (not merged)
+
+**Branch:** `claude/improve-2026-12-16`, worktree `C:/Users/mssha/projects/published/gtin-validator-improve-2026-12-16`. Local commits only; not pushed, merged or deployed.
+
+**Did:** Duplicate detection made linear and DUPLICATE messages capped at 10 rows (10,000 identical GTINs: 42 s / ~590 MB of messages before, 0.22 s / 3.8 MB after). Non-ASCII digits now NON_NUMERIC (superscript 500 and Arabic-Indic false "valid" fixed). fly.toml sets ENVIRONMENT=production; openapi_url also off in production. eslint errors in api.ts fixed. README URLs, client-mode.yml labels/secret hint, setup-flyctl SHA pin. 7 new tests. ce-code-review: 0 findings on the new code at anchor 75+; 3 test suggestions applied; 5 pre-existing items deferred (see PLAN.md Out of scope). gitleaks: no leaks in full history or the tree.
+
+**Tests:** core 75 -> 80 passed, API 25 -> 27 passed, client-mode 4 passed, ruff and mypy clean, frontend build ok, canonical drift clean.
+
+**Needs you:**
+1. Merge + deploy: say "merge it". main auto-deploys; fly.toml (docs off) and the flyctl pin reach production on merge. After deploy, check https://gtin.lailarallc.com/api/docs and /openapi.json no longer return the docs/schema.
+2. Cost section "warning items" (7 on the sample) vs summary Warnings (4): rework cost counts warnings on rows that are also critical. Recommend: count only non-critical warning rows, so the two match (lowers the sample's rework estimate). Your ruling; it moves a dollar figure.
+3. Rate limiter likely keys on the Fly proxy IP (one shared 10/min bucket). Recommend: log request.client.host and the Fly-Client-IP / CF-Connecting-IP headers once in production, then key on Fly-Client-IP. Needs a production look.
+4. LICENSE copyright says MsShawnP. Recommend: Lailara LLC, if that's the owner of record. A name; your call.
+5. engagement-template: fix client-mode.yml at the source (v0.2.1 labels, repo-level secret hint, MsShawnP install URL) and re-vendor.
+
+**Next:** After merge, the deferred P2 items in PLAN.md Out of scope. Next /improve 2027-01-13.
 
 ## 2026-12-06 21:30 — /wrap: unsourced claims, retailer names, kit removal (batch rulings)
 
