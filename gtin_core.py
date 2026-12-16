@@ -258,7 +258,10 @@ def validate_single_gtin(raw: str, row_number: int) -> GTINResult:
         return result
 
     # --- Numeric check ---
-    if not cleaned.isdigit():
+    # isdigit() alone accepts superscripts (crashed int() with a 500) and
+    # other scripts' digits (Arabic-Indic passed as a valid GTIN). GS1
+    # GTINs are ASCII 0-9 only.
+    if not (cleaned.isascii() and cleaned.isdigit()):
         result.is_valid = False
         result.issues.append(Issue(
             severity=Severity.CRITICAL,

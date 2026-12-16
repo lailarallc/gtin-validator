@@ -92,6 +92,18 @@ class TestSingleValidation:
         assert not result.is_valid
         assert result.issues[0].code == "NON_NUMERIC"
 
+    def test_superscript_digit_is_non_numeric_not_a_crash(self):
+        result = validate_single_gtin("03600029145²", row_number=1)
+        assert not result.is_valid
+        assert result.issues[0].code == "NON_NUMERIC"
+
+    def test_non_ascii_digits_are_non_numeric(self):
+        # Arabic-Indic digits for 036000291452 used to pass as a valid UPC-A.
+        arabic = "".join(chr(0x0660 + int(d)) for d in "036000291452")
+        result = validate_single_gtin(arabic, row_number=1)
+        assert not result.is_valid
+        assert result.issues[0].code == "NON_NUMERIC"
+
     def test_invalid_length(self):
         result = validate_single_gtin("61414100010", row_number=1)  # 11 digits
         assert not result.is_valid
