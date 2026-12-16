@@ -1,6 +1,6 @@
 # GTIN Product Data Validator
 
-[![CI](https://github.com/MsShawnP/gtin-validator/actions/workflows/ci.yml/badge.svg)](https://github.com/MsShawnP/gtin-validator/actions/workflows/ci.yml)
+[![CI](https://github.com/lailarallc/gtin-validator/actions/workflows/ci.yml/badge.svg)](https://github.com/lailarallc/gtin-validator/actions/workflows/ci.yml)
 
 A diagnostic tool for specialty food brands preparing product data for retailer submission. Validates GTINs against GS1 standards with retailer-specific context — built for operations teams, not developers.
 
@@ -49,7 +49,7 @@ Requires Python 3.10+ and Node.js 20+.
 
 ```bash
 # Clone the repo
-git clone https://github.com/MsShawnP/gtin-validator.git
+git clone https://github.com/lailarallc/gtin-validator.git
 cd gtin-validator
 
 # Install Python dependencies
@@ -118,7 +118,7 @@ gtin-validator/
 ├── tests.py                # Core engine tests
 ├── tests_api.py            # API endpoint tests
 ├── Dockerfile              # Multi-stage build
-├── render.yaml             # Render deploy config
+├── fly.toml                # Fly.io deploy config
 ├── requirements.txt
 └── pyproject.toml
 ```
