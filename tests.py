@@ -168,6 +168,20 @@ class TestBatchValidation:
         for r in data["results"]:
             assert any(i.code == "DUPLICATE" for i in r.issues)
 
+    def test_duplicate_message_lists_other_rows(self):
+        data = validate_batch(["614141000012", "036000291452", "614141000012"])
+        msg = next(i.message for i in data["results"][0].issues if i.code == "DUPLICATE")
+        assert msg == "This GTIN appears 2 times in your file (also on row(s) 3)."
+
+    def test_duplicate_message_is_capped_for_large_groups(self):
+        # 10,000 identical GTINs once built ~590 MB of message text.
+        data = validate_batch(["614141000012"] * 500)
+        msg = next(i.message for i in data["results"][0].issues if i.code == "DUPLICATE")
+        assert "appears 500 times" in msg
+        assert "(also on row(s) 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 and 489 more)" in msg
+        last = next(i.message for i in data["results"][-1].issues if i.code == "DUPLICATE")
+        assert "(also on row(s) 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 and 489 more)" in last
+
     def test_prefix_mismatch_detection(self):
         data = validate_batch([
             "614141000012",
