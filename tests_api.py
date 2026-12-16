@@ -12,6 +12,7 @@ from httpx import ASGITransport, AsyncClient
 
 from backend.main import app
 
+REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
 VALID_GTINS = ["614141000012", "614141000029", "614141000036"]
 INVALID_GTIN = "614141000019"  # bad check digit
 
@@ -43,9 +44,18 @@ def test_production_hides_api_docs_and_schema():
     )
     env = {**os.environ, "ENVIRONMENT": "production"}
     out = subprocess.run(
-        [sys.executable, "-c", code], env=env, capture_output=True, text=True, check=True
+        [sys.executable, "-c", code], env=env, capture_output=True, text=True, check=True,
+        cwd=REPO_ROOT,
     )
     assert out.stdout.split() == ["None", "None", "None"]
+
+
+def test_fly_sets_environment_production():
+    """Removing [env] from fly.toml would silently re-expose /api/docs."""
+    import tomllib
+
+    with open(os.path.join(REPO_ROOT, "fly.toml"), "rb") as f:
+        assert tomllib.load(f)["env"]["ENVIRONMENT"] == "production"
 
 
 # ---------------------------------------------------------------------------

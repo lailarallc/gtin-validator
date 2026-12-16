@@ -194,6 +194,12 @@ class TestBatchValidation:
         last = next(i.message for i in data["results"][-1].issues if i.code == "DUPLICATE")
         assert "(also on row(s) 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 and 489 more)" in last
 
+    def test_duplicate_message_cap_boundary(self):
+        # 11 copies: each row names exactly 10 others, so no "and N more".
+        data = validate_batch(["614141000012"] * 11)
+        mid = next(i.message for i in data["results"][4].issues if i.code == "DUPLICATE")
+        assert mid.endswith("(also on row(s) 1, 2, 3, 4, 6, 7, 8, 9, 10, 11).")
+
     def test_prefix_mismatch_detection(self):
         data = validate_batch([
             "614141000012",
