@@ -1,7 +1,7 @@
 name: client-mode
 
 # Runs the client-mode suite (checklist §6), which imports lailara_engagement.
-# The lib is installed from the private repo pinned to v0.2.1 via the
+# The lib is installed from the private repo pinned to v0.2.2 via the
 # LAILARA_ENGAGEMENT_TOKEN secret (fine-grained, read-only). This is the ONLY job
 # that depends on the PAT; the demo golden gate stays credential-free, so a token
 # expiry degrades client-mode coverage without ever reddening the demo invariant.
@@ -28,10 +28,10 @@ jobs:
           LAILARA_ENGAGEMENT_TOKEN: ${{ secrets.LAILARA_ENGAGEMENT_TOKEN }}
         run: |
           if [ -z "${LAILARA_ENGAGEMENT_TOKEN}" ] || [ "${LAILARA_ENGAGEMENT_TOKEN}" = "-" ]; then
-            echo "::error::LAILARA_ENGAGEMENT_TOKEN is empty or unavailable (literal '-' means the secret was set with 'gh secret set --body -'). Re-set via stdin: gh secret set LAILARA_ENGAGEMENT_TOKEN --repo MsShawnP/<repo> < tokenfile"
+            echo "::error::LAILARA_ENGAGEMENT_TOKEN is empty or unavailable (literal '-' means the secret was set with 'gh secret set --body -'). It is an org-level secret on lailarallc granted to all repos; check this repo is in the org. Never set a repo-level copy."
             exit 1
           fi
-      - name: Install (repo runtime + lailara_engagement @ v0.2.1)
+      - name: Install (repo runtime + lailara_engagement @ v0.2.2)
         env:
           LAILARA_ENGAGEMENT_TOKEN: ${{ secrets.LAILARA_ENGAGEMENT_TOKEN }}
         run: |
