@@ -1,6 +1,9 @@
 """API endpoint tests for the FastAPI backend."""
 
 import csv
+import os
+import subprocess
+import sys
 import uuid
 from io import StringIO
 
@@ -30,6 +33,19 @@ class TestHealth:
         resp = await client.get("/api/health")
         assert resp.status_code == 200
         assert resp.json() == {"status": "ok"}
+
+
+def test_production_hides_api_docs_and_schema():
+    """ENVIRONMENT=production (set in fly.toml) turns off docs and the schema."""
+    code = (
+        "from backend.main import app; "
+        "print(app.docs_url, app.redoc_url, app.openapi_url)"
+    )
+    env = {**os.environ, "ENVIRONMENT": "production"}
+    out = subprocess.run(
+        [sys.executable, "-c", code], env=env, capture_output=True, text=True, check=True
+    )
+    assert out.stdout.split() == ["None", "None", "None"]
 
 
 # ---------------------------------------------------------------------------

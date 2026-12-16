@@ -3,6 +3,10 @@ primary_region = "iad"
 
 [build]
 
+[env]
+  # Turns off /api/docs, /api/redoc and /openapi.json (backend/main.py).
+  ENVIRONMENT = "production"
+
 [http_service]
   internal_port = 8000
   force_https = true
