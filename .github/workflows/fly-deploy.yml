@@ -16,7 +16,7 @@ jobs:
       - name: Engagement guard
         run: python3 scripts/engagement_guard.py
 
-      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - uses: superfly/flyctl-actions/setup-flyctl@ed8efb33836e8b2096c7fd3ba1c8afe303ebbff1 # 1.6
 
       - run: flyctl deploy --remote-only
         env:
