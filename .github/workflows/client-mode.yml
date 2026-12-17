@@ -1,9 +1,14 @@
 name: client-mode
 
+# Canonical template, source: lailarallc/lailara-engagement ci/client-mode.yml.
+# Copy into a consumer repo as .github/workflows/client-mode.yml. Edit only the
+# client-mode suite path in the last step; keep everything else identical so the
+# fleet copies stay comparable.
+#
 # Runs the client-mode suite (checklist §6), which imports lailara_engagement.
-# The lib is installed from the private repo pinned to v0.2.1 via the
-# LAILARA_ENGAGEMENT_TOKEN secret (fine-grained, read-only). This is the ONLY job
-# that depends on the PAT; the demo golden gate stays credential-free, so a token
+# The lib is installed from the private repo pinned to v0.2.3 via the
+# LAILARA_ENGAGEMENT_TOKEN org secret (fine-grained, read-only). This is the ONLY job
+# that depends on this token; the demo golden gate stays credential-free, so a token
 # expiry degrades client-mode coverage without ever reddening the demo invariant.
 
 on:
@@ -13,11 +18,16 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   client-mode:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Engagement guard
         run: python3 scripts/engagement_guard.py
       - uses: actions/setup-python@v5
@@ -28,15 +38,16 @@ jobs:
           LAILARA_ENGAGEMENT_TOKEN: ${{ secrets.LAILARA_ENGAGEMENT_TOKEN }}
         run: |
           if [ -z "${LAILARA_ENGAGEMENT_TOKEN}" ] || [ "${LAILARA_ENGAGEMENT_TOKEN}" = "-" ]; then
-            echo "::error::LAILARA_ENGAGEMENT_TOKEN is empty or unavailable (literal '-' means the secret was set with 'gh secret set --body -'). Re-set via stdin: gh secret set LAILARA_ENGAGEMENT_TOKEN --repo MsShawnP/<repo> < tokenfile"
+            echo "::error::LAILARA_ENGAGEMENT_TOKEN is empty or unavailable (literal '-' means the secret was set with 'gh secret set --body -'). It is an org-level secret on lailarallc: check the repo is in the org and has access to it. Do not create a repo-level copy."
             exit 1
           fi
-      - name: Install (repo runtime + lailara_engagement @ v0.2.1)
+      - name: Install (repo runtime + lailara_engagement @ v0.2.3)
         env:
           LAILARA_ENGAGEMENT_TOKEN: ${{ secrets.LAILARA_ENGAGEMENT_TOKEN }}
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt pytest
-          pip install "lailara_engagement @ git+https://x-access-token:${LAILARA_ENGAGEMENT_TOKEN}@github.com/MsShawnP/lailara-engagement.git@v0.2.2#subdirectory=lib"
+          pip install "lailara_engagement @ git+https://x-access-token:${LAILARA_ENGAGEMENT_TOKEN}@github.com/lailarallc/lailara-engagement.git@v0.2.3#subdirectory=lib"
       - name: Client-mode suite
+        # Per-repo: point this at the repo's client-mode test file.
         run: python -m pytest test_client_mode.py -q
