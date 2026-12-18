@@ -145,3 +145,15 @@
 2. Fixed mypy CI failure (PR #7), consolidated PDF rendering (PR #6)
 3. All 10 v1 audit goals complete, deployed to Render
 4. UI polish: aligned download card buttons (PR #9), shortened button label (PR #10)
+
+## 2026-12-18 12:17
+
+**What changed:** Cost section counts only non-critical rows as warnings: sample 7 to 4, estimate $4,450-$14,250 to $4,300-$14,100.
+
+**Why:** It now matches the summary. Owner approved 2026-12-18 (NEEDS-YOU #124, #133).
+
+**State:** 108 tests pass locally. Merge redeploys gtin.lailarallc.com with the public API docs off.
+
+**Next:** Rate limiter: log client IP headers once, then key on Fly-Client-IP. LICENSE holder is still MsShawnP.
+
+---
