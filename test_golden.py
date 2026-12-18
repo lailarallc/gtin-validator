@@ -11,7 +11,7 @@ tests lock the two 07-31 audit P1s:
 import csv
 import io
 
-from gtin_core import validate_batch, validate_single_gtin
+from gtin_core import estimate_cost_of_inaction, validate_batch, validate_single_gtin
 from sample_data import SAMPLE_DATA
 
 
@@ -39,6 +39,14 @@ class TestDemoGolden:
         batch = validate_batch(_sample_gtins())
         assert batch["score"]["score"] == 82
         assert batch["score"]["grade"] == "B"
+
+    def test_cost_section_counts_warnings_like_the_summary(self):
+        batch = validate_batch(_sample_gtins())
+        cost = estimate_cost_of_inaction(batch["results"])
+        assert cost["drivers"]["critical_count"] == batch["summary"]["critical_issues"]
+        assert cost["drivers"]["warning_count"] == batch["summary"]["warnings"] == 4
+        assert cost["rework_hours"] == 22
+        assert (cost["annual_estimate_low"], cost["annual_estimate_high"]) == (4300, 14100)
 
 
 class TestPrefixParityRegression:

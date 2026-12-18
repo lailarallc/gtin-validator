@@ -887,7 +887,9 @@ def estimate_cost_of_inaction(
     a = {**COST_ASSUMPTIONS, **(assumptions or {})}
 
     critical_count = sum(1 for r in results if r.has_critical)
-    warning_count = sum(1 for r in results if r.has_warning)
+    # Rows that are also critical are already priced as critical; counting them
+    # here too would disagree with the summary's Warnings.
+    warning_count = sum(1 for r in results if r.has_warning and not r.has_critical)
     total = len(results)
 
     chargeback_low = int(critical_count * a["chargeback_per_item_low"])
