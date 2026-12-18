@@ -92,6 +92,18 @@ class TestSingleValidation:
         assert not result.is_valid
         assert result.issues[0].code == "NON_NUMERIC"
 
+    def test_superscript_digit_is_non_numeric_not_a_crash(self):
+        result = validate_single_gtin("03600029145²", row_number=1)
+        assert not result.is_valid
+        assert result.issues[0].code == "NON_NUMERIC"
+
+    def test_non_ascii_digits_are_non_numeric(self):
+        # Arabic-Indic digits for 036000291452 used to pass as a valid UPC-A.
+        arabic = "".join(chr(0x0660 + int(d)) for d in "036000291452")
+        result = validate_single_gtin(arabic, row_number=1)
+        assert not result.is_valid
+        assert result.issues[0].code == "NON_NUMERIC"
+
     def test_invalid_length(self):
         result = validate_single_gtin("61414100010", row_number=1)  # 11 digits
         assert not result.is_valid
@@ -167,6 +179,26 @@ class TestBatchValidation:
         assert data["summary"]["duplicate_groups"] == 1
         for r in data["results"]:
             assert any(i.code == "DUPLICATE" for i in r.issues)
+
+    def test_duplicate_message_lists_other_rows(self):
+        data = validate_batch(["614141000012", "036000291452", "614141000012"])
+        msg = next(i.message for i in data["results"][0].issues if i.code == "DUPLICATE")
+        assert msg == "This GTIN appears 2 times in your file (also on row(s) 3)."
+
+    def test_duplicate_message_is_capped_for_large_groups(self):
+        # 10,000 identical GTINs once built ~590 MB of message text.
+        data = validate_batch(["614141000012"] * 500)
+        msg = next(i.message for i in data["results"][0].issues if i.code == "DUPLICATE")
+        assert "appears 500 times" in msg
+        assert "(also on row(s) 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 and 489 more)" in msg
+        last = next(i.message for i in data["results"][-1].issues if i.code == "DUPLICATE")
+        assert "(also on row(s) 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 and 489 more)" in last
+
+    def test_duplicate_message_cap_boundary(self):
+        # 11 copies: each row names exactly 10 others, so no "and N more".
+        data = validate_batch(["614141000012"] * 11)
+        mid = next(i.message for i in data["results"][4].issues if i.code == "DUPLICATE")
+        assert mid.endswith("(also on row(s) 1, 2, 3, 4, 6, 7, 8, 9, 10, 11).")
 
     def test_prefix_mismatch_detection(self):
         data = validate_batch([

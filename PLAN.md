@@ -1,3 +1,31 @@
+# Improvement pass 2026-12-16 (branch claude/improve-2026-12-16)
+
+**Goal:** Improvement pass: close the open findings from the 2026-09-23 audit that can be fixed and tested locally.
+
+**Why this arc, why now:** Batch /improve run on 2026-12-16 (due 2026-12-22). No owner interview (batch rule); the 2026-09-23 audit findings and the 2026-12-06 HANDOFF "Next" items count as owner concerns. Measured before the fix: 10,000 identical GTINs took 42 s and built ~590 MB of DUPLICATE message text on a 512 MB VM. Live /api/docs and /openapi.json returned 200.
+
+**Tasks:**
+- [x] Duplicate detection linear; DUPLICATE messages name at most 10 other rows, then "and N more" (465aa19)
+- [x] Non-ASCII digits are NON_NUMERIC: superscript 500 and Arabic-Indic false "valid" fixed (c4917cc)
+- [x] fly.toml sets ENVIRONMENT=production; openapi_url also off in production (75eca76)
+- [x] eslint preserve-caught-error errors in frontend/src/api.ts (36897e9)
+- [x] README clone/badge URLs and render.yaml line (abf0708)
+- [x] client-mode.yml stale v0.2.1 labels and repo-level secret hint (2c165a2)
+- [x] setup-flyctl pinned to 1.6 by SHA, same as cost-of-saying-yes (7640526)
+- [x] Review follow-up tests: duplicate-cap boundary, fly.toml ENVIRONMENT, subprocess cwd (cae59da)
+
+**Out of scope:**
+- Rate limiter keys on the Fly proxy address (likely one shared 10/min bucket). Needs a live check of client.host / Fly-Client-IP / CF-Connecting-IP before choosing a key; can't verify locally.
+- Report endpoints (PDF/CSV) have no rate limit; adding one before the key is fixed would share one bucket across all users.
+- No per-entry length limit on pasted GTINs; upload reads the whole body before the 10 MB check; no zip-bomb guard on xlsx. Pre-existing, P2.
+- PDF memory for a 10,000-row batch not measured.
+- Cost section counts warnings on critical rows (7 on the sample vs 4 in the summary). Changing it moves the dollar estimate: owner ruling (Needs you).
+- Fly deploy does not wait on CI. Workflow redesign, separate change.
+
+**Definition of done:** 10,000 identical GTINs validate in under 1 s with under 5 MB of messages (measured 0.22 s, 3.8 MB); superscript and Arabic-Indic digits return NON_NUMERIC (tests); production app has docs, redoc and openapi off (test); eslint clean; CI command set green.
+
+---
+
 # GTIN Validator — Free App Limit Plan
 
 **Source:** Free app limit build plan (2026-10-07)
@@ -481,3 +509,10 @@ Phase 2 finding #10. Two nearly identical functions at pdf_report.py:375-455.
 - **Other:** Rate limiter keys on the proxy IP behind Cloudflare/Fly (likely one shared 10/min bucket; no 429 test despite FAILURES.md lesson); Fly deploy doesn't wait on CI and uses setup-flyctl@master; README still points at MsShawnP URLs and lists render.yaml; client-mode.yml comment says v0.2.1 but installs v0.2.2; Source Sans @font-face declares 400-700 on a static 400 woff2 (faux-bold 600). Manual security/code/data pass replaced automated reviews. 90 tests pass, ruff clean.
 - **Action taken:** Audit only — no fixes this session
 - **Next review:** 2026-12-22
+
+### 2026-12-16 — Improvement pass
+- **Trigger:** scheduled review (batch /improve, due 2026-12-22)
+- **What was reviewed:** code, tests, CI workflows, deploy config, README, workflow files, secrets (gitleaks history + tree), ce-code-review (7 reviewers), manual security and data pass
+- **What was fixed:** quadratic duplicate detection (42 s / ~590 MB to 0.22 s / 3.8 MB at 10,000 rows); non-ASCII digits; ENVIRONMENT=production on Fly + openapi off; eslint errors; README URLs; client-mode.yml labels and secret hint; setup-flyctl SHA pin; 7 new tests
+- **Deferred:** rate-limiter key behind Cloudflare/Fly (needs live check), report-endpoint rate limit, per-entry length cap, upload streaming/zip-bomb guard, PDF memory at 10k rows, cost-section warning count (owner), deploy waiting on CI
+- **Next review:** 2027-01-13

@@ -15,7 +15,7 @@ References:
 from __future__ import annotations
 
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Optional, TypedDict
@@ -258,7 +258,10 @@ def validate_single_gtin(raw: str, row_number: int) -> GTINResult:
         return result
 
     # --- Numeric check ---
-    if not cleaned.isdigit():
+    # isdigit() alone accepts superscripts (crashed int() with a 500) and
+    # other scripts' digits (Arabic-Indic passed as a valid GTIN). GS1
+    # GTINs are ASCII 0-9 only.
+    if not (cleaned.isascii() and cleaned.isdigit()):
         result.is_valid = False
         result.issues.append(Issue(
             severity=Severity.CRITICAL,
@@ -441,6 +444,9 @@ def split_gtin_entries(entries: list[str]) -> list[str]:
 # Batch validation
 # =============================================================================
 
+DUPLICATE_ROWS_SHOWN = 10  # other rows named in a DUPLICATE message
+
+
 def validate_batch(gtins: list[str]) -> BatchResult:
     """
     Validate a batch of GTINs and return comprehensive results.
@@ -466,18 +472,33 @@ def validate_batch(gtins: list[str]) -> BatchResult:
     counts = Counter(cleaned_list)
     duplicates = {k: v for k, v in counts.items() if v > 1}
 
+    # One pass to collect row numbers per duplicated GTIN. The message lists at
+    # most DUPLICATE_ROWS_SHOWN other rows: listing every row made the batch
+    # quadratic in time and message size (10,000 identical GTINs built ~590 MB
+    # of message text).
+    rows_by_gtin: dict[str, list[int]] = defaultdict(list)
+    for r in results:
+        if r.cleaned in duplicates:
+            rows_by_gtin[r.cleaned].append(r.row_number)
+
     for result in results:
         if result.cleaned in duplicates:
-            other_rows = [
-                r.row_number for r in results
-                if r.cleaned == result.cleaned and r.row_number != result.row_number
-            ]
+            shown: list[int] = []
+            for row in rows_by_gtin[result.cleaned]:
+                if row != result.row_number:
+                    shown.append(row)
+                    if len(shown) == DUPLICATE_ROWS_SHOWN:
+                        break
+            more = duplicates[result.cleaned] - 1 - len(shown)
+            rows_text = ", ".join(str(r) for r in shown)
+            if more > 0:
+                rows_text += f" and {more} more"
             result.issues.append(Issue(
                 severity=Severity.WARNING,
                 code="DUPLICATE",
                 message=(
                     f"This GTIN appears {duplicates[result.cleaned]} times "
-                    f"in your file (also on row(s) {', '.join(str(r) for r in other_rows)})."
+                    f"in your file (also on row(s) {rows_text})."
                 ),
                 recommendation=(
                     "Each unique product configuration should have its own GTIN. "
@@ -866,7 +887,9 @@ def estimate_cost_of_inaction(
     a = {**COST_ASSUMPTIONS, **(assumptions or {})}
 
     critical_count = sum(1 for r in results if r.has_critical)
-    warning_count = sum(1 for r in results if r.has_warning)
+    # Rows that are also critical are already priced as critical; counting them
+    # here too would disagree with the summary's Warnings.
+    warning_count = sum(1 for r in results if r.has_warning and not r.has_critical)
     total = len(results)
 
     chargeback_low = int(critical_count * a["chargeback_per_item_low"])
