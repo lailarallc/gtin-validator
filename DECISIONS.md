@@ -124,3 +124,11 @@
 **Scope:** All backend error handlers in `backend/routes/`.
 
 **Do not:** Use `f"...{exc}"` or `str(exc)` in HTTPException detail messages. Log the real exception with `logger.error()` or let it propagate to FastAPI's default 500 handler.
+
+## 2026-12-20 — The rate limiter keys on the visitor, not the proxy
+
+- **Decision:** `backend/limiter.py` keys on `Fly-Client-IP`. When that address is one of Cloudflare's, it keys on `CF-Connecting-IP` instead.
+- **Why:** The socket address is Fly's proxy, so every visitor shared one 10-a-minute limit. gtin.lailarallc.com goes through Cloudflare, so `Fly-Client-IP` alone would still group visitors by Cloudflare address.
+- **For review:** Shawn asked for `Fly-Client-IP`. The Cloudflare step was added because the header alone doesn't separate visitors on the public address.
+- **Do not:** Trust `CF-Connecting-IP` without the Cloudflare check. Anyone calling gtin-validator.fly.dev directly could forge it and dodge the limit.
+- **Upkeep:** The Cloudflare ranges are a copy of https://www.cloudflare.com/ips/. If one is missing, its visitors share a limit; nothing breaks.
