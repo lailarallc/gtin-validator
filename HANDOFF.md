@@ -157,3 +157,15 @@
 **Next:** Rate limiter: log client IP headers once, then key on Fly-Client-IP. LICENSE holder is still MsShawnP.
 
 ---
+
+## 2026-12-20 10:53
+
+**What changed:** Each visitor gets their own rate limit, the deploy waits for tests, and the LICENSE holder is Lailara LLC
+
+**Why:** Everyone shared one 10-a-minute limit because the app saw only Fly's proxy address (NEEDS-YOU #124, #133, #144).
+
+**State:** 3 new limiter tests; 111 pass, and two of the new ones fail on the old code. Fly-Client-IP is the key; behind Cloudflare it is the visitor address Cloudflare reports (DECISIONS 2026-12-20).
+
+**Next:** Nothing open from this change.
+
+---
