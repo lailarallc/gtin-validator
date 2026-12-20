@@ -299,3 +299,49 @@ class TestCompleteness:
     async def test_completeness_expired_token(self, client):
         resp = await client.get("/api/completeness/nonexistent")
         assert resp.status_code == 404
+
+
+# ---------------------------------------------------------------------------
+# Rate limit: one bucket per visitor
+# ---------------------------------------------------------------------------
+
+
+class TestRateLimitPerVisitor:
+    CLOUDFLARE_EDGE = "172.64.10.1"  # inside Cloudflare's published 172.64.0.0/13
+
+    @pytest.fixture(autouse=True)
+    def empty_buckets(self):
+        app.state.limiter.reset()
+        yield
+        app.state.limiter.reset()
+
+    @staticmethod
+    async def _statuses(client, headers, count):
+        return [
+            (await client.post("/api/sample/validate", headers=headers)).status_code
+            for _ in range(count)
+        ]
+
+    @pytest.mark.anyio
+    async def test_two_fly_clients_get_separate_limits(self, client):
+        first = {"Fly-Client-IP": "203.0.113.10"}
+        second = {"Fly-Client-IP": "203.0.113.20"}
+        assert await self._statuses(client, first, 11) == [200] * 10 + [429]
+        assert await self._statuses(client, second, 10) == [200] * 10
+        assert await self._statuses(client, first, 1) == [429]
+
+    @pytest.mark.anyio
+    async def test_two_visitors_behind_one_cloudflare_address_get_separate_limits(self, client):
+        first = {"Fly-Client-IP": self.CLOUDFLARE_EDGE, "CF-Connecting-IP": "203.0.113.10"}
+        second = {"Fly-Client-IP": self.CLOUDFLARE_EDGE, "CF-Connecting-IP": "203.0.113.20"}
+        assert await self._statuses(client, first, 11) == [200] * 10 + [429]
+        assert await self._statuses(client, second, 10) == [200] * 10
+
+    @pytest.mark.anyio
+    async def test_a_direct_caller_cannot_forge_a_new_address(self, client):
+        """CF-Connecting-IP counts only when the connection came from Cloudflare."""
+        statuses = []
+        for i in range(11):
+            headers = {"Fly-Client-IP": "203.0.113.10", "CF-Connecting-IP": f"198.51.100.{i}"}
+            statuses += await self._statuses(client, headers, 1)
+        assert statuses == [200] * 10 + [429]
