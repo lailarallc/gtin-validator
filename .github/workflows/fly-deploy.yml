@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   # The test commands ci.yml runs. Its dependency audit is left out on purpose:
   # a new advisory must not block a deploy that may be the fix.
