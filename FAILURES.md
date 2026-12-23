@@ -35,3 +35,8 @@ Record what didn't work and why, so we don't repeat mistakes.
 - **What happened:** The PR 18 commit message says the PDF footer "drops the 'contact the author' audit line". That line existed only before PR 16; the revert simply did not bring it back. Not amended (would need a force push).
 - **Lesson:** Read the diff, not the plan, before writing the commit message.
 - **Tags:** commit-message, accuracy
+
+### 2026-12-23 — Treated this repo as private when it is public
+- **What happened:** A session planned its work here under the rules for private repos and only checked before the push. The repo is public. Nothing wrong was pushed.
+- **Lesson:** Run `gh repo view --json visibility` before the first commit, not before the first push. It decides both the wording and whether Actions minutes are billed.
+- **Tags:** visibility, commit-message, process

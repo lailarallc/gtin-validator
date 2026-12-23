@@ -1,10 +1,20 @@
 # Handoff
 
 ## Current State
-**Phase:** 2026-12-16 /improve pass on branch claude/improve-2026-12-16, waiting for "merge it" (see Needs you below)
-**Branch:** main (main auto-deploys to Fly.io); improve work on claude/improve-2026-12-16
-**CI:** main green at 9eaf009. Branch local: 107 tests (tests.py, test_golden.py, tests_api.py) + 4 client-mode, ruff, mypy, eslint, build
+**Phase:** Live; no open pull requests. Waiting on Pillow 13.1.0 (see Next below)
+**Branch:** main (auto-deploys to Fly.io after its pre-deploy tests pass)
+**CI:** green except `audit`, which stays red until Pillow 13.1.0 (CVE-2026-137940; DECISIONS 2026-12-23)
 **Live URL:** https://gtin.lailarallc.com
+
+## 2026-12-23 13:55 — /wrap: Docker text, PDF report input
+
+**Started from:** Docker was uninstalled from the owner's PC, and Pillow 13.0.0 had an open alert.
+
+**Did:** PR 29: local steps no longer use Docker. PR 31: the PDF report prints input values as plain text. All seven places in `pdf_report.py` that print an input value go through `escape()` (listed in DECISIONS 2026-12-23), with a new test, `test_pdf_report_prints_input_as_plain_text`.
+
+**State:** both merged and deployed. Reports made on the live site print input as typed, and the health check returned ok.
+
+**Next:** on or after 2027-01-02, raise Pillow to 13.1.0 in its own PR. If it is late, wait for it. Next /improve 2027-01-13.
 
 ## 2026-12-16 — Batch /improve pass (not merged)
 
