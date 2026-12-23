@@ -74,13 +74,9 @@ pytest tests_api.py -v      # API endpoints
 cd frontend && npm run build  # frontend type-check + build
 ```
 
-### Run with Docker
+### Production image
 
-```bash
-docker build -t gtin .
-docker run -p 8000:8000 gtin
-# App available at http://localhost:8000
-```
+Fly.io builds it from `Dockerfile` on its own servers. Nothing local needs it.
 
 ---
 

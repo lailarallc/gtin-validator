@@ -55,10 +55,9 @@ cd frontend && npm run dev               # Vite on :5173, proxies /api to :8000
 pytest tests.py -v                       # core engine
 pytest tests_api.py -v                   # API endpoints
 cd frontend && npm run build             # frontend type-check + build
-
-# Docker (production)
-docker build -t gtin . && docker run -p 8000:8000 gtin
 ```
+
+Fly.io builds the production image from `Dockerfile`. Docker is not installed on this PC.
 
 ## API Endpoints
 
