@@ -1,5 +1,23 @@
 # Decisions Log
 
+## 2026-12-23: The PDF report prints input values as plain text
+
+**Decision:** Every value that comes from the visitor, or a message that can quote one, goes through `escape()` before it reaches a ReportLab `Paragraph`.
+
+**Why:** `Paragraph` reads its text as markup, so input containing `<`, `>` or `&` would not print as typed.
+
+**Scope:** the seven places in `pdf_report.py`: company name, check detail, raw input in the row list, raw input in the row heading, issue message, issue recommendation, and the recommendation text in the recommendations section.
+
+**Do not:** add a visitor value to a `Paragraph` without `escape()`. A new field in the report needs a line in `test_pdf_report_prints_input_as_plain_text`.
+
+## 2026-12-23: The Pillow alert stays open until 13.1.0 (owner)
+
+**Decision:** CVE-2026-137940 (Pillow 13.0.0) is fixed by raising Pillow to 13.1.0, on or after 2027-01-02, in its own PR.
+
+**Why:** 13.1.0 is the release that fixes it. The app does not open images that visitors upload.
+
+**Do not:** dismiss the alert, or add an ignore to the `audit` job to turn it green.
+
 ## 2026-12-16: DUPLICATE messages name at most 10 other rows
 
 **Decision:** Each DUPLICATE issue lists up to 10 other row numbers, then "and N more". Row numbers are collected in one pass.
