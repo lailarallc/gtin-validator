@@ -18,8 +18,8 @@ function ContactLine() {
       target="_blank"
       rel="noopener noreferrer"
     >
-      Send me your product file and the retailer you are setting up with, and
-      I will write back with the first error I find. No call.
+      Have a product file you are unsure about? Describe it in writing. I
+      reply within one business day.
     </a>
   )
 }
@@ -81,20 +81,6 @@ export default function ResultsCTA({
       </p>
       <ContactLine />
       {questions}
-    </section>
-  )
-}
-
-// Sample results: the same full report an uploaded file gets.
-export function SampleCTA() {
-  return (
-    <section className={styles.cta}>
-      <h2>This is the full report, on sample data.</h2>
-      <p>
-        Start over and upload your own file to get the same report: every
-        issue row by row, the corrected GTINs, retailer checklists, and the PDF.
-      </p>
-      <ContactLine />
     </section>
   )
 }

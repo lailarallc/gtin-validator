@@ -1,21 +1,38 @@
+/* Source Serif 4 (2027 heading font), static files at 400 and 600, copied from
+   lailara-frame 1.6.0. Headings use 600; a request for 700 resolves to 600. */
 @font-face {
-  font-family: 'Playfair Display';
+  font-family: 'Source Serif 4';
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 400;
   font-display: swap;
-  src: url('/fonts/playfair-display-latin.woff2') format('woff2');
+  src: url('/fonts/source-serif-4-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'Playfair Display';
+  font-family: 'Source Serif 4';
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 400;
   font-display: swap;
-  src: url('/fonts/playfair-display-latin-ext.woff2') format('woff2');
+  src: url('/fonts/source-serif-4-latin-ext.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-/* Source Sans 3 files are static (one weight each), unlike Playfair's variable
-   file. Declare each at its real weight: a 400–700 range on a static file makes
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/source-serif-4-latin-600.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/source-serif-4-latin-ext-600.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Source Sans 3 files are static (one weight each). Declare each at its real weight: a 400–700 range on a static file makes
    600/700 text render at 400 with no bolding. Requests for 700 resolve to 600. */
 @font-face {
   font-family: 'Source Sans 3';
@@ -55,9 +72,13 @@
   --color-canvas: #f5f3ee;
   --color-white: #ffffff;
 
-  /* Brand red — text and 1px rules only */
-  --color-accent: #cc100a;
-  --color-accent-light: #fce8e7;
+  /* Logo green: buttons, highlights, small labels (2027) */
+  --color-accent: #1f6b57;
+  --color-accent-hover: #134838;
+  --color-accent-light: #e1ede8;
+
+  /* Headings: deep navy */
+  --color-heading: #141e52;
 
   /* Chicago (primary blue) */
   --color-primary: #1f2e7a;
@@ -66,14 +87,15 @@
   --color-primary-muted: #8e9ad0;
 
   /* Semantic colors */
-  --color-success: #158f75;
-  --color-success-light: #e4f5f0;
-  --color-warning: #ee8a2a;
-  --color-warning-light: #fdeee0;
+  --color-success: #00775a;
+  --color-success-light: #e1ede8;
+  /* Warnings are berry with a label or icon: no orange (2027) */
+  --color-warning: #b04468;
+  --color-warning-light: #fee8ed;
   --color-error: #cc100a;
   --color-error-light: #fce8e7;
-  /* Tokyo-40 berry — severity FILL (badges). Red #cc100a stays ink-only. */
-  --color-critical-fill: #b82d4a;
+  /* Critical is an error: red, the one place red is used. */
+  --color-critical-fill: #cc100a;
   --color-info: #1f2e7a;
   --color-info-light: #e8eaf4;
 
@@ -90,12 +112,12 @@
   --color-disabled: #b3b3b3;
 
   /* Dark-card and cost-card backgrounds — flat per DS (no gradients) */
-  --color-score-bg: #1a1a1a;
-  --color-cost-bg: #fdeee0;
-  --color-cost-text: #7a3d10; /* Singapore-20 — cost/warning ink */
+  --color-score-bg: #12231d; /* dark forest */
+  --color-cost-bg: #fee8ed;
+  --color-cost-text: #6f1037; /* Tokyo-20: cost and warning ink */
 
   /* Typography */
-  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --font-family: 'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.85rem;
@@ -120,5 +142,5 @@
   --radius-lg: 2px;
   --radius-xl: 2px;
 
-  --max-width: 900px;
+  --max-width: 1200px;
 }

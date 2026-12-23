@@ -3,7 +3,15 @@ import styles from './Header.module.css'
 export default function Header() {
   return (
     <header className={styles.header}>
-      <h1 className={styles.title}>GTIN Product Data Validator</h1>
+      <a
+        className={styles.wordmark}
+        href="https://lailarallc.com"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Lailara LLC
+      </a>
+      <span className={styles.tool}>GTIN Validator</span>
     </header>
   )
 }

@@ -85,10 +85,10 @@ export default function InputSection({ state, dispatch }: Props) {
           className="btn btn-primary"
           onClick={() => dispatch({ type: 'SET_INPUT_METHOD', method: 'upload' })}
         >
-          Upload your GTINs
+          Upload Your GTINs
         </button>
         <button className="btn" onClick={handleSample}>
-          Try with sample data
+          Back to the Sample Report
         </button>
       </div>
 
@@ -130,7 +130,7 @@ export default function InputSection({ state, dispatch }: Props) {
             />
             {pasteError && <p className="text-error" style={{ margin: '0.25rem 0' }}>{pasteError}</p>}
             <button className="btn btn-primary" onClick={handlePaste}>
-              Validate GTINs
+              Check These GTINs
             </button>
           </details>
         </>

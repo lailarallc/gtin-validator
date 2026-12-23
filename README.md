@@ -28,7 +28,7 @@ Most GTIN validators tell you "valid" or "invalid." This one tells you **why it 
 - **Issue prioritization** — Critical (blocks submission), Warning (will cause problems), Info (best practice)
 - **Branded PDF report** — professional report with your company name, formatted for handoff to your COO or broker
 - **CSV export** — full detail for your own analysis
-- **Sample data** — try it instantly with a realistic messy dataset from a fictional specialty food brand
+- **Sample on arrival** — the page opens on the full report for an invented, synthetic product list with errors planted on purpose; one button switches to your own list
 
 ### Who this is for
 

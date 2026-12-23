@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="2" fill="#1f2e7a"/>
-  <text x="16" y="24" text-anchor="middle" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-size="24" font-weight="700" fill="#f5f3ee">L</text>
+  <rect width="32" height="32" rx="4" fill="#141e52"/>
+  <path transform="translate(7.051,25.600) scale(0.02892,-0.02892)" d="M36 0V58L168 66H183V0ZM125 0Q126 51 126.0 102.0Q126 153 126.0 203.0Q126 253 126 301V358Q126 410 126.0 461.0Q126 512 126.0 563.0Q126 614 125 664H264Q264 613 263.5 562.5Q263 512 263.0 461.0Q263 410 263 358V297Q263 251 263.0 201.5Q263 152 263.5 101.5Q264 51 264 0ZM197 0V61H516L475 25L512 201H583L574 0ZM36 606V664H363V606L222 598H168Z" fill="#f5f3ee"/>
 </svg>

@@ -6,6 +6,16 @@
 **CI:** green except `audit`, which stays red until Pillow 13.1.0 (CVE-2026-137940; DECISIONS 2026-12-23)
 **Live URL:** https://gtin.lailarallc.com
 
+## 2026-12-23 — 2027 refresh pass
+
+**What changed:** The page opens on the sample report. New colors and heading font, shared tab icon, new header and footer, a "Counted" headline, a first-person line and a closing "How to Check These Figures" section. The contact line now reads "Describe it in writing. I reply within one business day." The PDF report uses the new colors.
+
+**Why:** Owner's 2027 refresh plan. No rule in `gtin_core.py` changed, and `test_golden.py` passes unchanged.
+
+**State:** 112 tests pass, ruff and eslint clean, frontend builds. Checked at 1440 and 375: no sideways scroll; the phone page is 11,454px, down from 22,934px.
+
+**Next:** PDF headings still use Playfair Display; fix in the shared palette package, then re-vendor `brand_fonts/`. Pillow 13.1.0 on or after 2027-01-02, as before.
+
 ## 2026-12-23 13:55 — /wrap: Docker text, PDF report input
 
 **Started from:** Docker was uninstalled from the owner's PC, and Pillow 13.0.0 had an open alert.
