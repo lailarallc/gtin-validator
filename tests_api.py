@@ -345,3 +345,22 @@ class TestRateLimitPerVisitor:
             headers = {"Fly-Client-IP": "203.0.113.10", "CF-Connecting-IP": f"198.51.100.{i}"}
             statuses += await self._statuses(client, headers, 1)
         assert statuses == [200] * 10 + [429]
+
+
+def test_pdf_report_prints_input_as_plain_text(monkeypatch):
+    """Input values reach the PDF escaped, wherever they are printed."""
+    import pdf_report
+    from gtin_core import validate_batch
+
+    texts = []
+    real = pdf_report.Paragraph
+    monkeypatch.setattr(
+        pdf_report, "Paragraph", lambda text, *a, **k: texts.append(text) or real(text, *a, **k)
+    )
+    gtin, company = "<b>A & B</b>", "<i>C & D</i>"
+    pdf = pdf_report.generate_pdf_report(validate_batch([gtin]), company).getvalue()
+
+    assert pdf.startswith(b"%PDF")
+    assert not [x for x in texts if gtin in x or company in x]
+    assert "&lt;i&gt;C &amp; D&lt;/i&gt;" in texts
+    assert sum("&lt;b&gt;A &amp; B&lt;/b&gt;" in x for x in texts) >= 3

@@ -9,6 +9,7 @@ from collections import defaultdict
 from datetime import datetime
 from io import BytesIO
 from typing import TYPE_CHECKING
+from xml.sax.saxutils import escape
 
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_LEFT
@@ -64,6 +65,7 @@ def check_name(check: dict) -> str:
     return str(check["check"]).replace(" → ", "-to-")
 
 
+# Input values are printed as plain text: pass each one through escape().
 def generate_pdf_report(validation_data: BatchResult, company_name: str = "") -> BytesIO:
     """Generate a branded PDF report and return as BytesIO."""
     register_fonts()
@@ -155,7 +157,7 @@ def generate_pdf_report(validation_data: BatchResult, company_name: str = "") ->
     # --- Title page content ---
     report_title = "Product Data Validation Report"
     if company_name:
-        elements.append(Paragraph(company_name, ParagraphStyle(
+        elements.append(Paragraph(escape(company_name), ParagraphStyle(
             "CompanyName", parent=styles["Normal"], fontName=SANS,
             fontSize=12, textColor=ACCENT, spaceAfter=4,
         )))
@@ -327,7 +329,7 @@ def generate_pdf_report(validation_data: BatchResult, company_name: str = "") ->
             icon_color = GREEN if check["passed"] else RED
             elements.append(Paragraph(
                 f'<font color="{icon_color.hexval()}">{icon}</font>  '
-                f'{check_name(check)}: <i>{check["detail"]}</i>',
+                f'{check_name(check)}: <i>{escape(check["detail"])}</i>',
                 ParagraphStyle("CheckItem", parent=body_style, fontSize=9, leftIndent=20),
             ))
 
@@ -355,7 +357,7 @@ def generate_pdf_report(validation_data: BatchResult, company_name: str = "") ->
                 ))
                 for row_num, raw_input in failing:
                     block.append(Paragraph(
-                        f'Row {row_num}: {raw_input}',
+                        f'Row {row_num}: {escape(raw_input)}',
                         ParagraphStyle("FailItem", parent=small_style, fontSize=8,
                                        leftIndent=40),
                     ))
@@ -408,17 +410,17 @@ def generate_pdf_report(validation_data: BatchResult, company_name: str = "") ->
         block = []
         block.append(Paragraph(
             f'<font color="{label_color.hexval()}">•</font> '
-            f'Row {r.row_number}: <b>{r.raw_input}</b> '
+            f'Row {r.row_number}: <b>{escape(r.raw_input)}</b> '
             f'({r.gtin_type.value if r.gtin_type.value != "Unknown" else "Unknown format"})',
             ParagraphStyle("ItemHeader", parent=body_style, fontSize=10, spaceBefore=10),
         ))
         for issue in r.issues:
             block.append(Paragraph(
-                f'<b>[{issue.severity.value}]</b> {issue.message}',
+                f'<b>[{issue.severity.value}]</b> {escape(issue.message)}',
                 ParagraphStyle("IssueMsg", parent=body_style, fontSize=9, leftIndent=20),
             ))
             block.append(Paragraph(
-                f'<i>Fix: {issue.recommendation}</i>',
+                f'<i>Fix: {escape(issue.recommendation)}</i>',
                 ParagraphStyle("IssueFix", parent=small_style, leftIndent=20),
             ))
         return block
@@ -451,7 +453,7 @@ def generate_pdf_report(validation_data: BatchResult, company_name: str = "") ->
             )]
             if recommendation_text and not continued:
                 parts.append(Paragraph(
-                    f'<i>{recommendation_text}</i>',
+                    f'<i>{escape(recommendation_text)}</i>',
                     ParagraphStyle("GroupRec", parent=small_style, leftIndent=20, spaceAfter=8),
                 ))
             return parts
