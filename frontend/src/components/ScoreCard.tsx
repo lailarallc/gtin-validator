@@ -2,9 +2,10 @@ import type { ScoreResult } from '../types'
 import styles from './ScoreCard.module.css'
 
 function scoreColor(score: number): string {
-  if (score >= 75) return '#158f75'
-  if (score >= 50) return '#ee8a2a'
-  return '#cc100a'
+  // Light tints, readable on the dark forest card. The grade beside it carries the meaning too.
+  if (score >= 75) return '#91bbaa'
+  if (score >= 50) return '#89c4f8'
+  return '#ee91ab'
 }
 
 export default function ScoreCard({ score }: { score: ScoreResult }) {

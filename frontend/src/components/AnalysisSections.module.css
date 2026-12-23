@@ -67,10 +67,10 @@
 
 .success {
   background: var(--color-success-light);
-  border: 1px solid #b5e4d8;
+  border: 1px solid #c1d9cf;
   border-radius: var(--radius-md);
   padding: var(--space-md);
-  color: #063d32;
+  color: #134838;
 }
 
 .retailerCard {
@@ -109,7 +109,7 @@
 
 .costNumber {
   font-size: var(--font-size-2xl);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-cost-text);
 }
 
@@ -161,7 +161,7 @@
 
 .summaryBox {
   background: var(--color-success-light);
-  border: 1px solid #b5e4d8;
+  border: 1px solid #c1d9cf;
   border-radius: var(--radius-md);
   padding: 1.25rem;
   white-space: pre-line;
@@ -180,7 +180,7 @@
 
 .statCardNumber {
   font-size: var(--font-size-stat);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .statCardLabel {
@@ -203,4 +203,32 @@
   .tableScroll {
     overflow-x: visible;
   }
+}
+
+.fold > summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: var(--space-sm) 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  list-style: none;
+  color: var(--color-text);
+}
+
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.fold > summary::before {
+  content: '+';
+  display: inline-block;
+  width: 1em;
+  text-align: center;
+  color: var(--color-accent);
+}
+
+.fold[open] > summary::before {
+  content: '−';
 }

@@ -110,7 +110,7 @@ export default function DownloadReports({
 
       {!unlocked ? (
         <form className={styles.gate} onSubmit={handleSubmit}>
-          <h4>Where should I send these?</h4>
+          <h4>Where Should I Send These?</h4>
           <p>
             Enter your email to unlock all three reports. Your email is all I
             receive. It is never matched to your file or your results.

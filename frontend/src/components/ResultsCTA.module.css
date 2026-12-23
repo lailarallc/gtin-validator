@@ -6,8 +6,8 @@
 }
 
 .critical {
-  background: var(--color-accent-light);
-  border-color: var(--color-accent);
+  background: var(--color-error-light);
+  border-color: var(--color-error);
 }
 
 .warning {

@@ -10,7 +10,7 @@
 .number {
   font-family: var(--font-serif);
   font-size: var(--font-size-score);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: -0.02em;
   margin-bottom: var(--space-xs);

@@ -20,11 +20,29 @@ const PAIR_HEADERS = ['Case GTIN', 'Case Row', 'Unit GTIN', 'Unit Row', 'Indicat
 const COST_HEADERS = ['Category', 'Low Estimate', 'High Estimate']
 const GTIN14_HEADERS = ['Indicator', 'GTIN-14', 'Packaging Level']
 
+// A long list that starts open on a computer and folded on a phone, where each
+// row stacks into several lines and the lists would add many screens.
+function Fold({ summary, children }: { summary: string; children: React.ReactNode }) {
+  const [open, setOpen] = useState(
+    () => !window.matchMedia('(max-width: 640px)').matches,
+  )
+  return (
+    <details
+      className={styles.fold}
+      open={open}
+      onToggle={(e) => setOpen(e.currentTarget.open)}
+    >
+      <summary>{summary}</summary>
+      {children}
+    </details>
+  )
+}
+
 function effortColor(v: string) {
-  return v === 'Low' ? '#158f75' : v === 'Medium' ? '#ee8a2a' : '#cc100a'
+  return v === 'Low' ? '#00775a' : v === 'Medium' ? '#0c6ead' : '#8f2b4f'
 }
 function impactColor(v: string) {
-  return v === 'High' ? '#cc100a' : v === 'Medium' ? '#ee8a2a' : '#158f75'
+  return v === 'High' ? '#8f2b4f' : v === 'Medium' ? '#0c6ead' : '#00775a'
 }
 
 // ---------------------------------------------------------------------------
@@ -46,12 +64,7 @@ export function IssuesBySeverity({ results }: { results: GTINResult[] }) {
     desc: string,
   ) {
     if (!items.length) return null
-    return (
-      <>
-        <p>
-          <span className={`badge ${badgeClass}`}>{label}</span>: {desc}
-        </p>
-        {items.map((r) => (
+    const rows = items.map((r) => (
           <details key={r.row_number} className={styles.expandable}>
             <summary>
               Row {r.row_number}: {r.raw_input}
@@ -87,7 +100,17 @@ export function IssuesBySeverity({ results }: { results: GTINResult[] }) {
                 ))}
             </div>
           </details>
-        ))}
+    ))
+    return (
+      <>
+        <p>
+          <span className={`badge ${badgeClass}`}>{label}</span>: {desc}
+        </p>
+        {severity === 'Info' ? (
+          <Fold summary={`${items.length} Rows With Notes`}>{rows}</Fold>
+        ) : (
+          rows
+        )}
       </>
     )
   }
@@ -113,6 +136,7 @@ export function FullItemDetail({ results }: { results: GTINResult[] }) {
   return (
     <section id="detail" className={styles.section}>
       <h3>Full Item Detail</h3>
+      <Fold summary={`All ${results.length} Rows`}>
       <div className={styles.tableScroll}>
         <table role="table">
           <thead role="rowgroup">
@@ -144,6 +168,7 @@ export function FullItemDetail({ results }: { results: GTINResult[] }) {
           </tbody>
         </table>
       </div>
+      </Fold>
     </section>
   )
 }
@@ -214,7 +239,7 @@ export function PackagingHierarchy({
 
       {hierarchy.matched_pairs.length > 0 && (
         <>
-          <h4>Matched unit &rarr; case pairs</h4>
+          <h4>Matched Unit &rarr; Case Pairs</h4>
           <table role="table">
             <thead role="rowgroup">
               <tr role="row">
@@ -240,7 +265,7 @@ export function PackagingHierarchy({
 
       {hierarchy.orphan_cases.length > 0 && (
         <>
-          <h4>Case GTINs without matching unit GTINs</h4>
+          <h4>Case GTINs Without Matching Unit GTINs</h4>
           {hierarchy.orphan_cases.map((r) => (
             <p key={r.row_number} className={styles.issueWarning}>
               Row {r.row_number}: {r.cleaned}, no matching unit GTIN found
@@ -251,7 +276,7 @@ export function PackagingHierarchy({
 
       {hierarchy.units_without_cases.length > 0 && (
         <>
-          <h4>Unit GTINs without case-level GTINs</h4>
+          <h4>Unit GTINs Without Case-Level GTINs</h4>
           <p className="text-muted">
             These items don't have a corresponding GTIN-14 for case/shipping
             identification.
@@ -559,6 +584,7 @@ export function CaseGTINGenerator({
             <strong>{suggestions.length} unit GTIN(s)</strong> need case-level
             GTIN-14s.
           </p>
+          <Fold summary={`${suggestions.length} Unit GTINs`}>
           {suggestions.map((s) => (
             <details key={s.row} className={styles.expandable}>
               <summary>
@@ -590,6 +616,7 @@ export function CaseGTINGenerator({
               </div>
             </details>
           ))}
+          </Fold>
         </>
       ) : (
         <div className={styles.success}>

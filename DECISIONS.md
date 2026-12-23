@@ -150,3 +150,12 @@
 - **For review:** Shawn asked for `Fly-Client-IP`. The Cloudflare step was added because the header alone doesn't separate visitors on the public address.
 - **Do not:** Trust `CF-Connecting-IP` without the Cloudflare check. Anyone calling gtin-validator.fly.dev directly could forge it and dodge the limit.
 - **Upkeep:** The Cloudflare ranges are a copy of https://www.cloudflare.com/ips/. If one is missing, its visitors share a limit; nothing breaks.
+
+## 2026-12-23 — Sample on arrival; 2027 look
+
+- **Decision:** the page loads the sample report on arrival (one `POST /api/sample/validate` per page load), with a "Check Your Own GTINs" button above it.
+- **Alternatives:** (a) a static picture of the report on the landing screen. Rejected: it would be a copy that drifts from the tool. (b) Sample results built into the frontend bundle. Rejected: two sources for the same figures.
+- **Why:** a visitor sees what the validator returns before deciding to upload. The call counts against that visitor's 10-a-minute limit like any other; if it fails, the upload screen shows instead of an error.
+- **Colors:** warnings are berry with their label, not orange (owner ruling 2026-12-22/23). Red stays on critical issues, which are errors. Primary buttons are logo green.
+- **Not changed:** `gtin_core.py`, the cost section's figures, and the PDF's heading font (`brand_fonts/` is vendored from the shared palette package).
+

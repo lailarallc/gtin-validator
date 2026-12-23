@@ -1,3 +1,20 @@
+# 2027 refresh pass (2026-12-23, branch refresh-2027)
+
+Owner-directed, from the "Lailara 2027 plan, version 3" doc. One pass, one pull request.
+
+- [x] Sample on arrival: the page opens on the sample report; "Check Your Own GTINs" switches to the upload screen; if the sample cannot load, the upload screen shows with no error
+- [x] 2027 colors in `tokens.css` (logo green buttons, deep navy headings, berry warnings in place of orange, dark forest score card and footer); red stays on critical errors only
+- [x] Source Serif 4 at weight 600 for headings (files from lailara-frame main at 30d5e03); Playfair web fonts removed
+- [x] Shared tab icon; header with the Lailara LLC wordmark and the tool name; three-lane footer; content width 1200px
+- [x] Headline tagged "Counted"; first-person sentence; invented-list sentence near the top; headings in title case
+- [x] Closing "How to Check These Figures" section, with one check digit worked by hand
+- [x] Phone: three long lists fold (page 22,934px to 11,454px at 375 wide); nothing scrolls sideways
+- [x] PDF report colors: logo green accent, berry warnings, no orange
+- [ ] PDF report headings still use Playfair Display: the fonts come from the shared palette package (`brand_fonts/`), so the change belongs there, then re-vendor
+- [ ] New screenshot, video and share image: redone once and last (website repo)
+
+---
+
 # Improvement pass 2026-12-16 (branch claude/improve-2026-12-16)
 
 **Goal:** Improvement pass: close the open findings from the 2026-09-23 audit that can be fixed and tested locally.

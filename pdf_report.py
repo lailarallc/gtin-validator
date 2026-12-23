@@ -40,12 +40,12 @@ GRAY = colors.HexColor("#595959")         # London-35 — subtitles, small text
 LIGHT_GRAY = colors.HexColor("#f2f2f2")   # London-95 — zebra row fill
 RULE = colors.HexColor("#d9d9d9")         # London-85 — hairline rules, table grid
 HEADER_BG = colors.HexColor("#1f2e7a")    # Chicago-20 — table header fill
-ACCENT = colors.HexColor("#cc100a")       # Red-42 — brand accent (ink only)
-GREEN = colors.HexColor("#158f75")        # Hong Kong-35 — pass / clean
-YELLOW = colors.HexColor("#ee8a2a")       # Singapore-55 — warnings
+ACCENT = colors.HexColor("#1f6b57")       # Hong Kong-25, logo green: brand accent (2027)
+GREEN = colors.HexColor("#00775a")        # Hong Kong-35 — pass / clean
+YELLOW = colors.HexColor("#b04468")       # Tokyo-40 berry: warnings (no orange, 2027)
 RED = colors.HexColor("#cc100a")          # Red-42 — critical (ink: dots, icons, text)
 INFO = colors.HexColor("#1f2e7a")         # Chicago-20 — info severity
-SG_SURFACE = colors.HexColor("#fdeee0")   # Singapore-95 — total-row highlight
+SG_SURFACE = colors.HexColor("#fee8ed")   # Tokyo-95 — total-row highlight
 WHITE = colors.white
 
 # Approximate page height available for content (letter = 792pt, minus margins and buffer)

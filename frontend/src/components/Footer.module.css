@@ -1,10 +1,21 @@
+/* Dark forest band, full width behind the centered container. */
 .footer {
-  text-align: center;
+  margin-top: var(--space-xl);
   padding: var(--space-xl) 0;
-  font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  color: #d8d8d8;
+  background: var(--color-score-bg);
+  box-shadow: 0 0 0 100vmax var(--color-score-bg);
+  clip-path: inset(0 -100vmax);
 }
 
 .footer a {
-  color: var(--color-primary);
+  color: #ffffff;
+}
+
+.note {
+  margin-top: var(--space-sm);
+  font-size: var(--font-size-xs);
+  color: #9a9a9a;
+  max-width: 720px;
 }

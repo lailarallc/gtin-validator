@@ -1,0 +1,50 @@
+.intro {
+  margin-bottom: var(--space-xl);
+  max-width: 760px;
+}
+
+.eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  border-bottom: 1px solid var(--color-accent);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.lead {
+  font-size: 34px;
+  line-height: 1.2;
+  margin-bottom: var(--space-md);
+}
+
+.counted,
+.invented {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-md);
+}
+
+.tag {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  padding: 0 6px;
+  margin-right: 6px;
+}
+
+.mine {
+  font-size: 17px;
+  margin-bottom: var(--space-sm);
+}
+
+@media (max-width: 640px) {
+  .lead {
+    font-size: 26px;
+  }
+}
